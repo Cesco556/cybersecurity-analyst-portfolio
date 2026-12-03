@@ -1,0 +1,13 @@
+{
+  "evidence_id": "LAB-CL-08-E07",
+  "source": "Microsoft.KeyVault/vaults ARM list for rg-atlas-prod",
+  "captured_at": "2026-12-03T08:24:00Z",
+  "subscription_id": "11111111-2222-3333-4444-555555555555",
+  "value": [
+    {
+      "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.KeyVault/vaults/kv-atlas-prod",
+      "name": "kv-atlas-prod", "type": "Microsoft.KeyVault/vaults", "location": "uksouth",
+      "properties": {"enableSoftDelete": true, "softDeleteRetentionInDays": 90, "enablePurgeProtection": false}
+    }
+  ]
+}

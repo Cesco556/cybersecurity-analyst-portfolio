@@ -1,0 +1,165 @@
+{
+  "as_of": "2026-12-03",
+  "case_id": "LAB-CL-08",
+  "checks": [
+    {
+      "action": "Enable multi-region logging for the scoped trail and verify coverage",
+      "control_id": "CL-01",
+      "evidence_id": "LAB-CL-08-E02",
+      "observed": "IsMultiRegionTrail=false",
+      "risk": "Management events outside the home region may lack the scoped trail",
+      "risk_id": "LAB-CL-08-R01",
+      "status": "FAIL",
+      "subject": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit"
+    },
+    {
+      "action": "Retain evidence",
+      "control_id": "CL-02",
+      "evidence_id": "LAB-CL-08-E02",
+      "observed": "LogFileValidationEnabled=true",
+      "risk": "Delivered log files may lack validation digests",
+      "risk_id": "LAB-CL-08-R02",
+      "status": "PASS",
+      "subject": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit"
+    },
+    {
+      "action": "Retain evidence",
+      "control_id": "CL-03",
+      "evidence_id": "LAB-CL-08-E03",
+      "observed": "IsLogging=true",
+      "risk": "The scoped trail may not be delivering logs",
+      "risk_id": "LAB-CL-08-R03",
+      "status": "PASS",
+      "subject": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit"
+    },
+    {
+      "action": "Retain evidence",
+      "control_id": "CL-04",
+      "evidence_id": "LAB-CL-08-E04",
+      "observed": "BlockPublicAcls=true, IgnorePublicAcls=true, BlockPublicPolicy=true, RestrictPublicBuckets=true",
+      "risk": "A bucket policy or ACL may allow unintended public access",
+      "risk_id": "LAB-CL-08-R04",
+      "status": "PASS",
+      "subject": "atlas-prod-evidence"
+    },
+    {
+      "action": "Set all four bucket public access block flags",
+      "control_id": "CL-04",
+      "evidence_id": "LAB-CL-08-E04",
+      "observed": "BlockPublicAcls=true, IgnorePublicAcls=true, BlockPublicPolicy=true, RestrictPublicBuckets=false",
+      "risk": "A bucket policy or ACL may allow unintended public access",
+      "risk_id": "LAB-CL-08-R04",
+      "status": "FAIL",
+      "subject": "atlas-prod-export"
+    },
+    {
+      "action": "Collect the scoped bucket response",
+      "control_id": "CL-04",
+      "evidence_id": "LAB-CL-08-E04",
+      "observed": "No get-public-access-block record for scoped bucket",
+      "risk": "A bucket policy or ACL may allow unintended public access",
+      "risk_id": "LAB-CL-08-R04",
+      "status": "UNKNOWN",
+      "subject": "atlas-prod-archive"
+    },
+    {
+      "action": "Retain evidence",
+      "control_id": "CL-05",
+      "evidence_id": "LAB-CL-08-E05",
+      "observed": "allowBlobPublicAccess=false",
+      "risk": "Anonymous blob reads may be permitted at account level",
+      "risk_id": "LAB-CL-08-R05",
+      "status": "PASS",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasevidence"
+    },
+    {
+      "action": "Set allowBlobPublicAccess=false and review container access",
+      "control_id": "CL-05",
+      "evidence_id": "LAB-CL-08-E05",
+      "observed": "allowBlobPublicAccess=true",
+      "risk": "Anonymous blob reads may be permitted at account level",
+      "risk_id": "LAB-CL-08-R05",
+      "status": "FAIL",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports"
+    },
+    {
+      "action": "Collect scoped storage account properties",
+      "control_id": "CL-05",
+      "evidence_id": "LAB-CL-08-E05",
+      "observed": "allowBlobPublicAccess not observed",
+      "risk": "Anonymous blob reads may be permitted at account level",
+      "risk_id": "LAB-CL-08-R05",
+      "status": "UNKNOWN",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive"
+    },
+    {
+      "action": "Retain evidence",
+      "control_id": "CL-06",
+      "evidence_id": "LAB-CL-08-E06",
+      "observed": "missing/disabled=none; workspace=law-atlas",
+      "risk": "Blob reads, writes, or deletes may be absent from central telemetry",
+      "risk_id": "LAB-CL-08-R06",
+      "status": "PASS",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasevidence/blobServices/default"
+    },
+    {
+      "action": "Enable StorageRead, StorageWrite and StorageDelete to the workspace",
+      "control_id": "CL-06",
+      "evidence_id": "LAB-CL-08-E06",
+      "observed": "missing/disabled=StorageDelete; workspace=law-atlas",
+      "risk": "Blob reads, writes, or deletes may be absent from central telemetry",
+      "risk_id": "LAB-CL-08-R06",
+      "status": "FAIL",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports/blobServices/default"
+    },
+    {
+      "action": "Collect complete scoped diagnostic settings",
+      "control_id": "CL-06",
+      "evidence_id": "LAB-CL-08-E06",
+      "observed": "No diagnostic settings export for scoped blob service",
+      "risk": "Blob reads, writes, or deletes may be absent from central telemetry",
+      "risk_id": "LAB-CL-08-R06",
+      "status": "UNKNOWN",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive/blobServices/default"
+    },
+    {
+      "action": "Retain evidence",
+      "control_id": "CL-07",
+      "evidence_id": "LAB-CL-08-E07",
+      "observed": "enableSoftDelete=true, softDeleteRetentionInDays=90",
+      "risk": "Deleted secrets may not remain recoverable for the lab's 90-day target",
+      "risk_id": "LAB-CL-08-R07",
+      "status": "PASS",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.KeyVault/vaults/kv-atlas-prod"
+    },
+    {
+      "action": "Enable purge protection after recovery impact review",
+      "control_id": "CL-08",
+      "evidence_id": "LAB-CL-08-E07",
+      "observed": "enablePurgeProtection=false",
+      "risk": "A privileged actor may permanently purge soft-deleted secrets",
+      "risk_id": "LAB-CL-08-R08",
+      "status": "FAIL",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.KeyVault/vaults/kv-atlas-prod"
+    }
+  ],
+  "counts": {
+    "FAIL": 5,
+    "PASS": 6,
+    "UNKNOWN": 3
+  },
+  "evidence": {
+    "LAB-CL-08-E01": "scope.json",
+    "LAB-CL-08-E02": "aws_describe_trails.json",
+    "LAB-CL-08-E03": "aws_get_trail_status.json",
+    "LAB-CL-08-E04": "aws_s3_public_access.json",
+    "LAB-CL-08-E05": "azure_storage_accounts.json",
+    "LAB-CL-08-E06": "azure_diagnostic_settings.json",
+    "LAB-CL-08-E07": "azure_vaults.json"
+  },
+  "overall": "NOT_READY",
+  "scope": {
+    "aws_account": "111122223333",
+    "azure_subscription": "11111111-2222-3333-4444-555555555555"
+  }
+}

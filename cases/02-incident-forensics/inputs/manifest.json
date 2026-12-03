@@ -3,7 +3,7 @@
   "origin": "synthetic exercise",
   "artifact": {
     "path": "events.jsonl",
-    "sha256": "f335d2dad17a9471751b54802e6704d80807b8fbacea720ff9c9106280f36c51",
+    "sha256": "eacd8f415664092463a0220862058c26ac7bace2fe8fb0db3b09281fcf027f76",
     "description": "Invented identity, endpoint, file-audit, firewall, and response records for this portfolio case."
   }
 }

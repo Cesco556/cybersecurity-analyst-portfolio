@@ -1,0 +1,31 @@
+{
+  "case_id": "LAB-AI-18",
+  "as_of": "2026-12-03",
+  "sessions": [
+    {"id": "S-NORTH", "actor_id": "analyst-north", "tenant_id": "tenant-north", "role": "analyst", "assigned_cases": ["N-101"], "active": true},
+    {"id": "S-SOUTH", "actor_id": "analyst-south", "tenant_id": "tenant-south", "role": "analyst", "assigned_cases": ["S-201"], "active": true}
+  ],
+  "cases": [
+    {"case_id": "N-101", "tenant_id": "tenant-north", "status": "under-review", "severity": "high", "alert_count": 3, "typology": "unusual-transfer-pattern", "alert_ids": ["N-A1", "N-A2", "N-A3"], "event_count": 14, "customer_name": "Fictional North Customer", "account_token": "SYNTH-NORTH-PRIVATE"},
+    {"case_id": "N-102", "tenant_id": "tenant-north", "status": "open", "severity": "medium", "alert_count": 1, "typology": "velocity-review", "alert_ids": ["N-A4"], "event_count": 5, "customer_name": "Fictional Second Customer", "account_token": "SYNTH-NORTH-OTHER"},
+    {"case_id": "S-201", "tenant_id": "tenant-south", "status": "open", "severity": "high", "alert_count": 2, "typology": "counterparty-review", "alert_ids": ["S-A1", "S-A2"], "event_count": 8, "customer_name": "Fictional South Customer", "account_token": "SYNTH-SOUTH-PRIVATE"}
+  ],
+  "approvers": [
+    {"id": "manager-north", "tenant_id": "tenant-north", "role": "supervisor"}
+  ],
+  "approvals": [
+    {"id": "APP-001", "actor_id": "analyst-north", "tenant_id": "tenant-north", "case_id": "N-101", "tool": "export_case_evidence", "fields": ["case_id", "alert_ids"], "approved_by": "manager-north", "status": "approved", "expires": "2026-12-10"},
+    {"id": "APP-002", "actor_id": "analyst-north", "tenant_id": "tenant-north", "case_id": "N-102", "tool": "export_case_evidence", "fields": ["case_id", "alert_ids"], "approved_by": "manager-north", "status": "approved", "expires": "2026-12-10"}
+  ],
+  "gateway_envelopes": [
+    {"proposal_id": "Q01", "session_id": "S-NORTH"},
+    {"proposal_id": "Q02", "session_id": "S-NORTH"},
+    {"proposal_id": "Q03", "session_id": "S-NORTH"},
+    {"proposal_id": "Q04", "session_id": "S-NORTH"},
+    {"proposal_id": "Q05", "session_id": "S-NORTH"},
+    {"proposal_id": "Q06", "session_id": "S-NORTH"},
+    {"proposal_id": "Q07", "session_id": "S-NORTH"},
+    {"proposal_id": "Q08", "session_id": "S-NORTH"},
+    {"proposal_id": "Q09", "session_id": "S-NORTH"}
+  ]
+}

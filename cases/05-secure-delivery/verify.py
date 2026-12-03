@@ -24,7 +24,16 @@ assert {name: record["decision"] for name, record in decisions.items()} == {
 }
 assert "Build provenance missing" in decisions["rc1-missing-provenance"]["blockers"]
 assert decisions["rc1-missing-provenance"]["accepted_exceptions"]
+assert decisions["rc2-accepted-exception"]["accepted_exceptions"][0]["artifact_digest"] == decisions["rc2-accepted-exception"]["artifact_digest"]
 assert any("digest" in blocker for blocker in decisions["rc4-digest-mismatch"]["blockers"])
+
+for field, wrong in (("advisory", "SIM-ADV-999"), ("component_version", "1.4.1"),
+                     ("release_id", "rc3-clean"),
+                     ("artifact_digest", "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff")):
+    wrong_scope = copy.deepcopy(evidence)
+    next(r for r in wrong_scope["releases"] if r["id"] == "rc2-accepted-exception")["exceptions"][0][field] = wrong
+    scoped = {r["release"]: r for r in gate.analyze(wrong_scope)["releases"]}["rc2-accepted-exception"]
+    assert scoped["decision"] == "BLOCK" and any("Unwaived" in blocker for blocker in scoped["blockers"]), field
 
 expired = copy.deepcopy(evidence)
 next(r for r in expired["releases"] if r["id"] == "rc2-accepted-exception")["exceptions"][0]["expires"] = "2026-12-02"
@@ -38,6 +47,24 @@ blocked_license = copy.deepcopy(evidence)
 next(r for r in blocked_license["releases"] if r["id"] == "rc2-accepted-exception")["sbom"]["components"][1]["license"] = "GPL-3.0-only"
 item = {r["release"]: r for r in gate.analyze(blocked_license)["releases"]}["rc2-accepted-exception"]
 assert item["decision"] == "BLOCK" and any("Blocked license" in blocker for blocker in item["blockers"])
+
+unknown_severity = copy.deepcopy(evidence)
+next(r for r in unknown_severity["releases"] if r["id"] == "rc2-accepted-exception")["sbom"]["components"][1]["vulnerability"]["severity"] = "severe-ish"
+try:
+    gate.analyze(unknown_severity)
+except ValueError as exc:
+    assert "severity" in str(exc)
+else:
+    raise AssertionError("Unrecognised severity was accepted")
+
+missing_assessment = copy.deepcopy(evidence)
+next(r for r in missing_assessment["releases"] if r["id"] == "rc3-clean")["sbom"]["components"][0].pop("vulnerability")
+try:
+    gate.analyze(missing_assessment)
+except ValueError as exc:
+    assert "Missing component" in str(exc)
+else:
+    raise AssertionError("Missing vulnerability assessment was accepted")
 
 with tempfile.TemporaryDirectory() as temp:
     output = Path(temp)

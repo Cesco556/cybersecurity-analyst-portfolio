@@ -1,0 +1,18 @@
+{
+  "evidence_id": "LAB-CL-08-E05",
+  "source": "Microsoft.Storage/storageAccounts ARM list for rg-atlas-prod",
+  "captured_at": "2026-12-03T08:20:00Z",
+  "subscription_id": "11111111-2222-3333-4444-555555555555",
+  "value": [
+    {
+      "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasevidence",
+      "name": "statlasevidence", "type": "Microsoft.Storage/storageAccounts", "location": "uksouth",
+      "properties": {"allowBlobPublicAccess": false, "publicNetworkAccess": "Enabled"}
+    },
+    {
+      "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports",
+      "name": "statlasexports", "type": "Microsoft.Storage/storageAccounts", "location": "uksouth",
+      "properties": {"allowBlobPublicAccess": true, "publicNetworkAccess": "Enabled"}
+    }
+  ]
+}

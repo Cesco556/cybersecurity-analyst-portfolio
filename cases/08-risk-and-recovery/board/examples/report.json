@@ -1,0 +1,426 @@
+{
+  "case_id": "LAB-BRD-08",
+  "simulation": true,
+  "linked_recovery": {
+    "case_id": "LAB-BC-08",
+    "report_sha256": "add1fbbf6989cf51ba14601704a9b103a85b5937fccfc3529f6aed9754dd2d6d",
+    "rto_actual_minutes": 78,
+    "rto_target_minutes": 90,
+    "rto_result": "pass",
+    "rpo_actual_minutes": 10,
+    "rpo_target_minutes": 5,
+    "rpo_result": "fail",
+    "actual_records_lost": "unknown"
+  },
+  "linked_cloud_assessment": {
+    "case_id": "LAB-CL-08",
+    "report_sha256": "46872ec8f493b3e161a5867ea7a7b091808f00e40d06c6981c49e6dd75db662e",
+    "overall": "NOT_READY",
+    "counts": {
+      "PASS": 6,
+      "FAIL": 5,
+      "UNKNOWN": 3
+    },
+    "adverse_scope_items": [
+      {
+        "risk_id": "LAB-CL-08-R01",
+        "subject": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit",
+        "status": "FAIL",
+        "control_id": "CL-01",
+        "evidence_id": "LAB-CL-08-E02",
+        "action": "Enable multi-region logging for the scoped trail and verify coverage"
+      },
+      {
+        "risk_id": "LAB-CL-08-R04",
+        "subject": "atlas-prod-export",
+        "status": "FAIL",
+        "control_id": "CL-04",
+        "evidence_id": "LAB-CL-08-E04",
+        "action": "Set all four bucket public access block flags"
+      },
+      {
+        "risk_id": "LAB-CL-08-R04",
+        "subject": "atlas-prod-archive",
+        "status": "UNKNOWN",
+        "control_id": "CL-04",
+        "evidence_id": "LAB-CL-08-E04",
+        "action": "Collect the scoped bucket response"
+      },
+      {
+        "risk_id": "LAB-CL-08-R05",
+        "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports",
+        "status": "FAIL",
+        "control_id": "CL-05",
+        "evidence_id": "LAB-CL-08-E05",
+        "action": "Set allowBlobPublicAccess=false and review container access"
+      },
+      {
+        "risk_id": "LAB-CL-08-R05",
+        "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive",
+        "status": "UNKNOWN",
+        "control_id": "CL-05",
+        "evidence_id": "LAB-CL-08-E05",
+        "action": "Collect scoped storage account properties"
+      },
+      {
+        "risk_id": "LAB-CL-08-R06",
+        "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports/blobServices/default",
+        "status": "FAIL",
+        "control_id": "CL-06",
+        "evidence_id": "LAB-CL-08-E06",
+        "action": "Enable StorageRead, StorageWrite and StorageDelete to the workspace"
+      },
+      {
+        "risk_id": "LAB-CL-08-R06",
+        "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive/blobServices/default",
+        "status": "UNKNOWN",
+        "control_id": "CL-06",
+        "evidence_id": "LAB-CL-08-E06",
+        "action": "Collect complete scoped diagnostic settings"
+      },
+      {
+        "risk_id": "LAB-CL-08-R08",
+        "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.KeyVault/vaults/kv-atlas-prod",
+        "status": "FAIL",
+        "control_id": "CL-08",
+        "evidence_id": "LAB-CL-08-E07",
+        "action": "Enable purge protection after recovery impact review"
+      }
+    ],
+    "adverse_scope_item_count": 8,
+    "release_gate": "blocked_pending_separate_cloud_remediation"
+  },
+  "cloud_carry": [
+    {
+      "risk_id": "LAB-CL-08-R01",
+      "subject": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit",
+      "status": "FAIL",
+      "control_id": "CL-01",
+      "evidence_id": "LAB-CL-08-E02",
+      "owner_role": "Cloud security lead",
+      "targeted_action": "Enable multi-region logging for the scoped trail and verify regional coverage",
+      "compensating_control": "Review regional audit configuration and retain regional export evidence",
+      "expiry_day": 30,
+      "escalate_if": "Any new region is used or day 30 arrives without verified multi-region coverage",
+      "funding_disposition": "separate_remediation_funding"
+    },
+    {
+      "risk_id": "LAB-CL-08-R04",
+      "subject": "atlas-prod-export",
+      "status": "FAIL",
+      "control_id": "CL-04",
+      "evidence_id": "LAB-CL-08-E04",
+      "owner_role": "AWS platform lead",
+      "targeted_action": "Set all four public access block flags on the scoped export bucket and verify the response",
+      "compensating_control": "Suspend scoped S3 exports until public access blocking is verified",
+      "expiry_day": 7,
+      "escalate_if": "Any public exposure is observed or the day-7 fix is unverified",
+      "funding_disposition": "separate_remediation_funding"
+    },
+    {
+      "risk_id": "LAB-CL-08-R04",
+      "subject": "atlas-prod-archive",
+      "status": "UNKNOWN",
+      "control_id": "CL-04",
+      "evidence_id": "LAB-CL-08-E04",
+      "owner_role": "AWS platform lead",
+      "targeted_action": "Collect the scoped archive-bucket public access block response",
+      "compensating_control": "Do not treat archive access as compliant or use it for new exports until evidence is collected",
+      "expiry_day": 7,
+      "escalate_if": "The archive response is still missing on day 7 or exposure is discovered",
+      "funding_disposition": "evidence_collection_deferral"
+    },
+    {
+      "risk_id": "LAB-CL-08-R05",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports",
+      "status": "FAIL",
+      "control_id": "CL-05",
+      "evidence_id": "LAB-CL-08-E05",
+      "owner_role": "Azure platform lead",
+      "targeted_action": "Set allowBlobPublicAccess=false on the scoped export account and review container access",
+      "compensating_control": "Suspend scoped Azure exports until anonymous blob access is disabled",
+      "expiry_day": 7,
+      "escalate_if": "Anonymous access is observed or the day-7 fix is unverified",
+      "funding_disposition": "separate_remediation_funding"
+    },
+    {
+      "risk_id": "LAB-CL-08-R05",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive",
+      "status": "UNKNOWN",
+      "control_id": "CL-05",
+      "evidence_id": "LAB-CL-08-E05",
+      "owner_role": "Azure platform lead",
+      "targeted_action": "Collect scoped archive storage-account properties and verify anonymous access settings",
+      "compensating_control": "Do not treat archive access as compliant or use it for new exports until evidence is collected",
+      "expiry_day": 7,
+      "escalate_if": "The archive properties are still missing on day 7 or exposure is discovered",
+      "funding_disposition": "evidence_collection_deferral"
+    },
+    {
+      "risk_id": "LAB-CL-08-R06",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports/blobServices/default",
+      "status": "FAIL",
+      "control_id": "CL-06",
+      "evidence_id": "LAB-CL-08-E06",
+      "owner_role": "Azure platform lead",
+      "targeted_action": "Enable StorageRead, StorageWrite, and StorageDelete diagnostics for the scoped export blob service",
+      "compensating_control": "Restrict deletion and retain a separate evidence copy while diagnostics are corrected",
+      "expiry_day": 30,
+      "escalate_if": "Deletion occurs or the day-30 diagnostic fix is unverified",
+      "funding_disposition": "separate_remediation_funding"
+    },
+    {
+      "risk_id": "LAB-CL-08-R06",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive/blobServices/default",
+      "status": "UNKNOWN",
+      "control_id": "CL-06",
+      "evidence_id": "LAB-CL-08-E06",
+      "owner_role": "Azure platform lead",
+      "targeted_action": "Collect complete scoped archive blob diagnostic settings including StorageDelete",
+      "compensating_control": "Restrict deletion and retain a separate evidence copy until settings are verified",
+      "expiry_day": 30,
+      "escalate_if": "Archive diagnostic evidence is still missing on day 30 or deletion occurs",
+      "funding_disposition": "evidence_collection_deferral"
+    },
+    {
+      "risk_id": "LAB-CL-08-R08",
+      "subject": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.KeyVault/vaults/kv-atlas-prod",
+      "status": "FAIL",
+      "control_id": "CL-08",
+      "evidence_id": "LAB-CL-08-E07",
+      "owner_role": "Key management lead",
+      "targeted_action": "Enable purge protection after reviewing key-recovery impact",
+      "compensating_control": "Restrict purge permissions and retain approved key recovery material",
+      "expiry_day": 30,
+      "escalate_if": "A key deletion is requested or day 30 arrives without verified purge protection",
+      "funding_disposition": "separate_remediation_funding"
+    }
+  ],
+  "constraints": {
+    "budget_gbp": 120000,
+    "engineering_days": 85,
+    "phase_capacity_days": {
+      "30": 25,
+      "60": 35,
+      "90": 25
+    }
+  },
+  "risk_register": [
+    {
+      "risk_id": "R-01",
+      "owner_role": "Data platform lead",
+      "baseline": "Recoverable point is 10 minutes before outage against a 5-minute RPO target",
+      "acceptance_evidence": "Timed restore demonstrates a recoverable point no more than five minutes before a simulated outage"
+    },
+    {
+      "risk_id": "R-02",
+      "owner_role": "Service owner",
+      "baseline": "Potential order gap has not been reconciled",
+      "acceptance_evidence": "Source ledger and restored order identifiers reconcile with documented exceptions"
+    },
+    {
+      "risk_id": "R-03",
+      "owner_role": "Platform lead",
+      "baseline": "A secondary restore route has not been exercised",
+      "acceptance_evidence": "Independent restore route meets the agreed minimum-service RTO in a timed drill"
+    }
+  ],
+  "recommendation": {
+    "plan_id": "PLAN-A",
+    "status": "recommendation_only",
+    "approval": {
+      "recommendation_owner_role": "CISO",
+      "independent_approver_role": "Risk committee chair",
+      "status": "not_requested",
+      "required_record": "Signed decision naming the plan, residual risks, time-limited deferrals, and day-90 evidence gate"
+    }
+  },
+  "plans": [
+    {
+      "plan_id": "PLAN-A",
+      "name": "Replicate, preserve, and prove",
+      "investment_thesis": "Use continuous commit replication with immutable recovery copies, then independently test data point and restore time.",
+      "residual_risk": "RPO remains unproven until the day-90 drill; replication may carry corrupted data forward and the immutable copy also needs testing.",
+      "spend_gbp": 115000,
+      "budget_headroom_gbp": 5000,
+      "engineering_days": 75,
+      "engineering_headroom_days": 10,
+      "phase_days": {
+        "30": 18,
+        "60": 32,
+        "90": 25
+      },
+      "delivery": [
+        {
+          "work_id": "A-30",
+          "phase_day": 30,
+          "cost_gbp": 25000,
+          "engineering_days": 18,
+          "risk_ids": [
+            "R-02"
+          ],
+          "deliverable": "Order-gap reconciliation runbook and exception log",
+          "completion_evidence": "Dry-run ledger-to-restore comparison with signed exceptions"
+        },
+        {
+          "work_id": "A-60",
+          "phase_day": 60,
+          "cost_gbp": 60000,
+          "engineering_days": 32,
+          "risk_ids": [
+            "R-01"
+          ],
+          "deliverable": "Lab commit replication and immutable recovery copy",
+          "completion_evidence": "Lag monitor and immutable-copy restore record"
+        },
+        {
+          "work_id": "A-90",
+          "phase_day": 90,
+          "cost_gbp": 30000,
+          "engineering_days": 25,
+          "risk_ids": [
+            "R-01",
+            "R-03"
+          ],
+          "deliverable": "Independent timed restore and RPO/RTO evidence pack",
+          "completion_evidence": "Measured five-minute RPO and 90-minute minimum-service RTO from a drill"
+        }
+      ],
+      "deferrals": [
+        {
+          "risk_id": "R-01",
+          "expiry_day": 90,
+          "resolution_day": 90,
+          "issues": []
+        }
+      ],
+      "issues": [],
+      "decision_status": "eligible_for_independent_approval"
+    },
+    {
+      "plan_id": "PLAN-B",
+      "name": "Short snapshots and replay",
+      "investment_thesis": "Pair five-minute backup scheduling with a replay ledger; verify the combined recovery path in a timed drill.",
+      "residual_risk": "RPO remains unproven until the day-90 drill; missed snapshots or replay errors may leave an order gap.",
+      "spend_gbp": 109000,
+      "budget_headroom_gbp": 11000,
+      "engineering_days": 82,
+      "engineering_headroom_days": 3,
+      "phase_days": {
+        "30": 22,
+        "60": 35,
+        "90": 25
+      },
+      "delivery": [
+        {
+          "work_id": "B-30",
+          "phase_day": 30,
+          "cost_gbp": 32000,
+          "engineering_days": 22,
+          "risk_ids": [
+            "R-01"
+          ],
+          "deliverable": "Five-minute backup scheduling and copy isolation",
+          "completion_evidence": "Backup schedule, copy-age alerts, and isolated restore sample"
+        },
+        {
+          "work_id": "B-60",
+          "phase_day": 60,
+          "cost_gbp": 52000,
+          "engineering_days": 35,
+          "risk_ids": [
+            "R-02"
+          ],
+          "deliverable": "Order replay ledger and reconciliation harness",
+          "completion_evidence": "Replay test with a documented mismatch queue"
+        },
+        {
+          "work_id": "B-90",
+          "phase_day": 90,
+          "cost_gbp": 25000,
+          "engineering_days": 25,
+          "risk_ids": [
+            "R-01",
+            "R-03"
+          ],
+          "deliverable": "Independent restore and replay drill",
+          "completion_evidence": "Measured RPO and minimum-service RTO with replay error count"
+        }
+      ],
+      "deferrals": [
+        {
+          "risk_id": "R-01",
+          "expiry_day": 90,
+          "resolution_day": 90,
+          "issues": []
+        }
+      ],
+      "issues": [],
+      "decision_status": "eligible_for_independent_approval"
+    },
+    {
+      "plan_id": "PLAN-C",
+      "name": "Contain and defer",
+      "investment_thesis": "Fund manual controls and a restore runbook while postponing the RPO engineering change.",
+      "residual_risk": "The known RPO miss remains untreated and manual reconciliation may miss or delay orders; the deferral expires at day 60.",
+      "spend_gbp": 42000,
+      "budget_headroom_gbp": 78000,
+      "engineering_days": 40,
+      "engineering_headroom_days": 45,
+      "phase_days": {
+        "30": 12,
+        "60": 18,
+        "90": 10
+      },
+      "delivery": [
+        {
+          "work_id": "C-30",
+          "phase_day": 30,
+          "cost_gbp": 12000,
+          "engineering_days": 12,
+          "risk_ids": [
+            "R-02"
+          ],
+          "deliverable": "Manual order reconciliation checklist",
+          "completion_evidence": "Sample exception register and reviewer sign-off"
+        },
+        {
+          "work_id": "C-60",
+          "phase_day": 60,
+          "cost_gbp": 20000,
+          "engineering_days": 18,
+          "risk_ids": [
+            "R-03"
+          ],
+          "deliverable": "Secondary-copy restore runbook",
+          "completion_evidence": "Walkthrough and timed restore record"
+        },
+        {
+          "work_id": "C-90",
+          "phase_day": 90,
+          "cost_gbp": 10000,
+          "engineering_days": 10,
+          "risk_ids": [
+            "R-02"
+          ],
+          "deliverable": "Backlog and retest proposal",
+          "completion_evidence": "Costed RPO remediation option for a new board decision"
+        }
+      ],
+      "deferrals": [
+        {
+          "risk_id": "R-01",
+          "expiry_day": 60,
+          "resolution_day": null,
+          "issues": [
+            "unresolved deferral expires at day 60"
+          ]
+        }
+      ],
+      "issues": [
+        "R-01: unresolved deferral expires at day 60"
+      ],
+      "decision_status": "exception_or_revision_required"
+    }
+  ]
+}

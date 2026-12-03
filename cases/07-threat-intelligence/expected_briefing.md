@@ -6,7 +6,7 @@
 
 ## Assessment
 
-The observed `cdn-sync.example` activity should be scoped during the next analyst shift. Its two independent direct collection groups support the activity claim, not malicious intent or actor attribution. The IP is a time-limited hunt lead. A single reported name needs corroboration, the old name is expired, and the high-volume backup transfer requires change-record deconfliction.
+Current decisions: escalate `cdn-sync.example`; validate `198.51.100.44`; deconflict `backup-gateway.example`; collect `reset-helpdesk.example`. These prioritise follow-up on the supplied observations, not malicious intent or actor attribution.
 
 | Decision | Indicator | Confidence | Active / expired evidence | Review by | Reason |
 | --- | --- | --- | --- | --- | --- |
@@ -18,14 +18,14 @@ The observed `cdn-sync.example` activity should be scoped during the next analys
 
 ## Actions
 
-- **cdn-sync.example · ESCALATE:** Scope the affected endpoint and destination in proxy, DNS and process logs during the next analyst shift; preserve the original records.
-- **198.51.100.44 · VALIDATE:** Hunt for the IP in available flow records; validate hosting and co-tenancy before any broad block.
-- **backup-gateway.example · DECONFLICT:** Confirm the backup change record still covers this host, destination and time; suppress only that approved pattern.
-- **reset-helpdesk.example · COLLECT:** Seek a second source or internal sighting; do not block from this tip alone.
-- **legacy-c2.example · EXPIRE:** Retire from the active watchlist; reopen only if fresh primary evidence appears.
+- **cdn-sync.example · ESCALATE:** Scope assets and the time window behind the independent direct observations; preserve source records before containment.
+- **198.51.100.44 · VALIDATE:** Seek another independent direct source and confirm destination ownership before containment or blocking.
+- **backup-gateway.example · DECONFLICT:** Verify that the approved change covers the observed asset, destination and time; escalate if any element differs.
+- **reset-helpdesk.example · COLLECT:** Seek an internal sighting or independent primary source; do not block from a reported tip alone.
+- **legacy-c2.example · EXPIRE:** Retire from the active watchlist; reopen only when fresh evidence arrives.
 
 ## Confidence and gaps
 
 Confidence describes whether activity was observed in the supplied lab records. It is not a probability of maliciousness. Repeated events from one collection group do not count as independent corroboration. The simulated community tip has no supplied source artefact. No evidence here identifies an actor, proves data content, or justifies blocking an IP or domain across an organisation.
 
-Review-by times are the earliest expiry of evidence supporting each current decision, including approved-change evidence for deconfliction. Reassess sooner if new evidence arrives.
+Evidence is current from its observation time up to, but not including, its expiry time. Review-by times use the earliest actual UTC expiry of evidence supporting each current decision, including approved-change evidence for deconfliction. Reassess sooner if new evidence arrives.

@@ -1,4 +1,8 @@
-# Risk and recovery: timed service restore exercise
+# Cloud security leadership and service recovery
+
+The [board investment brief](board/BOARD-BRIEF.md) asks the risk committee to choose among three costed plans. The [cloud assessment](cloud/examples/report.md) reports on AWS and Azure control evidence, including unknowns. The timed exercise below provides the recovery evidence behind that decision.
+
+## Timed service restore
 
 **Synthetic resilience exercise.** Atlas order intake, its records, roles, timestamps, and decisions are invented for this portfolio. The measured values are exercise values, not production performance or employer experience.
 

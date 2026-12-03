@@ -3,7 +3,7 @@
   "simulation": true,
   "evidence_verification": {
     "artifact": "inputs/events.jsonl",
-    "sha256": "f335d2dad17a9471751b54802e6704d80807b8fbacea720ff9c9106280f36c51",
+    "sha256": "eacd8f415664092463a0220862058c26ac7bace2fe8fb0db3b09281fcf027f76",
     "record_count": 13,
     "meaning": "Local file-integrity check against the supplied manifest; not proof of external authenticity."
   },
@@ -11,7 +11,7 @@
     "classification": "suspected service-account compromise",
     "confidence": "moderate",
     "data_exfiltration": "unconfirmed",
-    "reason": "The account and timing correlate the records, but the network flow has no payload or destination attribution."
+    "reason": "The account, client host, synthetic session reference and timing correlate the records. The flow has no payload or destination attribution."
   },
   "findings": [
     {

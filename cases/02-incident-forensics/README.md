@@ -6,7 +6,7 @@
 
 Did the service account's successful sign-in lead to suspicious host activity, and what can the available records actually prove?
 
-The analysis correlates failed sign-ins with a success from the same account and IP within five minutes, then links process, file, and network records by account and time. It verifies the evidence file's SHA-256 against `inputs/manifest.json` before analysis. This detects accidental changes to the supplied lab file; a manifest stored beside the file is **not** proof of external authenticity or a forensic chain of custody.
+The analysis correlates failed sign-ins with a success from the same account and IP within five minutes, then links process, file, and network records by account, client host, normalised session reference and time. The synthetic enrichment supplies those two cross-source identifiers. Missing or conflicting identifiers prevent the report from drawing the same conclusion. It verifies the evidence file's SHA-256 against `inputs/manifest.json` before analysis. This detects accidental changes to the supplied lab file; a manifest stored beside the file is **not** proof of external authenticity or a forensic chain of custody.
 
 ## Run and verify
 
@@ -25,7 +25,7 @@ The optional CSV follows [Timesketch's upstream CSV import guide](https://github
 ## What the evidence supports
 
 - Nine failed password attempts precede one successful sign-in from the same account and source IP.
-- An encoded PowerShell launch, 320 file reads, and a 12 MB outbound flow follow within six minutes. Shared account and timing support correlation, but the records do not prove that the sign-in caused each activity.
+- An encoded PowerShell launch, 320 file reads, and a 12 MB outbound flow follow within six minutes. Matched client and session records support correlation, but the records do not prove that the sign-in caused each activity.
 - The flow record does not contain payload, file names, or destination ownership. **Data exfiltration is unconfirmed.** The file-read count has no baseline.
 - In this simulation, the analyst isolates the host five minutes after the endpoint alert, disables the account, revokes sessions, and hands open questions to the incident lead. These are documented exercise actions, not real-world response claims.
 

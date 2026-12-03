@@ -15,7 +15,7 @@ The [generated report](outputs/report.md) records the action for each candidate;
 
 ## Evidence and method
 
-`data/release_evidence.json` contains synthetic release digests, source commit and ref, SBOM components, external provenance-verifier results, and exceptions. `gate.py` binds the SBOM and provenance subject digests to the candidate artifact, checks source and builder policy, rejects prohibited licenses, and evaluates high or critical component findings. A dependency exception needs a matching component and control, a Product Security approver role, a ticket, reason, and an unexpired date. It can produce a conditional pass only after all nonwaivable checks pass.
+`data/release_evidence.json` contains synthetic release digests, source commit and ref, SBOM components, external provenance-verifier results, and exceptions. `gate.py` binds the SBOM and provenance subject digests to the candidate artifact, checks source and builder policy, rejects prohibited licenses, and evaluates high or critical component findings. A dependency exception must match the exact advisory, component version, release ID, artifact digest, and control, and have a Product Security approver role, ticket, reason, and unexpired date. It can produce a conditional pass only after all nonwaivable checks pass. Unrecognised severity labels are rejected rather than treated as low risk.
 
 ## Reproduce
 
@@ -26,7 +26,7 @@ python3 gate.py
 python3 verify.py
 ```
 
-`verify.py` checks all four decisions plus expired exceptions, failed provenance verification, and a prohibited license despite an exception. It regenerates both outputs in a temporary directory and compares them byte for byte, exiting nonzero on mismatch.
+`verify.py` checks all four decisions plus exception scope mismatches, expiry, failed provenance verification, prohibited license despite an exception, and unknown severity rejection. It regenerates both outputs in a temporary directory and compares them byte for byte, exiting nonzero on mismatch.
 
 ## Limits
 

@@ -5,8 +5,11 @@
       "accepted_exceptions": [
         {
           "advisory": "SIM-ADV-004",
+          "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
           "component": "yamlparse",
+          "component_version": "1.4.0",
           "expires": "2026-12-15",
+          "release_id": "rc1-missing-provenance",
           "ticket": "RISK-42"
         }
       ],
@@ -28,8 +31,11 @@
       "accepted_exceptions": [
         {
           "advisory": "SIM-ADV-004",
+          "artifact_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
           "component": "yamlparse",
+          "component_version": "1.4.0",
           "expires": "2026-12-15",
+          "release_id": "rc2-accepted-exception",
           "ticket": "RISK-42"
         }
       ],

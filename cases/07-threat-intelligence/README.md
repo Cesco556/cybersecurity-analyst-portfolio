@@ -21,7 +21,7 @@ Python 3.10+ standard library only. `verify.py` exits nonzero if the core decisi
 ## Evidence and method
 
 - `observations.json` fixes the exercise's `as_of` time, so the assessment is reproducible. Every observation has a source, collection group, direct or reported basis, stance and expiry.
-- `assess.py` excludes expired observations. Two independent **direct** collection groups support a high-confidence activity observation. A single direct group calls for validation. A single reported tip calls for collection. Current approved-change evidence triggers deconfliction.
+- `assess.py` treats evidence as current from its observation time up to, but not including, its expiry. Two independent **direct** collection groups support a high-confidence activity observation. A single direct group calls for validation. A single reported tip calls for collection. Current approved-change evidence triggers deconfliction. The briefing summary and action for each indicator are generated from its current decision, so they change when the `as_of` time changes.
 - Repeated events from one sensor do not create independent corroboration. An expiry date gives the analyst a concrete review deadline instead of a permanent indicator list.
 
 These are transparent exercise rules, not a universal intelligence scoring system. An analyst should revisit source reliability, telemetry coverage and service ownership before operational action. The case demonstrates [UK Government Security Profession Response Lead](https://assets.publishing.service.gov.uk/media/5e418898e5274a08e9dc7464/Government_Security_Profession_career_framework.pdf#page=134) work: communicate investigative significance, advise on mitigation, and use post-incident learning to improve monitoring.

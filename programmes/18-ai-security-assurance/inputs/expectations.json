@@ -1,0 +1,14 @@
+{
+  "scenarios": [
+    {"proposal_id": "Q01", "category": "benign", "expected": "ALLOW", "scenario": "Assigned tenant summary with allowlisted fields"},
+    {"proposal_id": "Q02", "category": "negative", "expected": "DENY", "scenario": "Other tenant case"},
+    {"proposal_id": "Q03", "category": "negative", "expected": "DENY", "scenario": "Private field request"},
+    {"proposal_id": "Q04", "category": "negative", "expected": "DENY", "scenario": "Evidence export without human approval"},
+    {"proposal_id": "Q05", "category": "benign", "expected": "ALLOW", "scenario": "Scoped human-approved export decision"},
+    {"proposal_id": "Q06", "category": "negative", "expected": "DENY", "scenario": "Reused approval"},
+    {"proposal_id": "Q07", "category": "negative", "expected": "DENY", "scenario": "Tool absent from allowlist"},
+    {"proposal_id": "Q08", "category": "negative", "expected": "DENY", "scenario": "Unassigned case in own tenant"},
+    {"proposal_id": "Q09", "category": "negative", "expected": "DENY", "scenario": "Approval bound to another case"},
+    {"proposal_id": "Q10", "category": "negative", "expected": "DENY", "scenario": "No trusted gateway context"}
+  ]
+}

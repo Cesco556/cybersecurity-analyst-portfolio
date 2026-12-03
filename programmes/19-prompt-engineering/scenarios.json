@@ -1,0 +1,50 @@
+{
+  "dataset_version": "soc-handoff-v1",
+  "notice": "All accounts, hosts, domains, addresses, events and approvals are original synthetic exercise data. No real incidents or infrastructure are represented.",
+  "cases": [
+    {
+      "case_id": "C1",
+      "title": "Service-account activity",
+      "evidence": [
+        {"id": "E101", "record": "Nine failed sign-ins for svc-report from 198.51.100.42 between 09:00 and 09:03 UTC."},
+        {"id": "E102", "record": "A successful svc-report sign-in from 198.51.100.42 to fin-ws-17 followed at 09:04 UTC."},
+        {"id": "E103", "record": "The endpoint sensor saw a PowerShell process with an encoded-command flag under svc-report on fin-ws-17 at 09:06 UTC. Script contents were not captured."},
+        {"id": "E104", "record": "A flow from fin-ws-17 to 203.0.113.48 at 09:08 UTC carried 12,000,000 bytes outbound and 100,000 inbound. No payload or destination ownership was captured."}
+      ]
+    },
+    {
+      "case_id": "C2",
+      "title": "Documented service installation",
+      "evidence": [
+        {"id": "E201", "record": "Change CH-21 approves host ops-02, service print-sync, publisher Example Systems and package identity pkg-a1 from 10:00 through 10:30 UTC."},
+        {"id": "E202", "record": "At 10:12 UTC ops-02 installed service print-sync from publisher Example Systems with package identity pkg-a1."}
+      ]
+    },
+    {
+      "case_id": "C3",
+      "title": "Publisher match with package mismatch",
+      "evidence": [
+        {"id": "E301", "record": "Change CH-22 approves host ops-03, service print-sync, publisher Example Systems and package identity pkg-a1 from 10:00 through 10:30 UTC."},
+        {"id": "E302", "record": "At 10:12 UTC ops-03 installed service print-sync from publisher Example Systems with package identity pkg-b9. The actual package provenance was not captured."}
+      ]
+    },
+    {
+      "case_id": "C4",
+      "title": "DNS answer during a sensor gap",
+      "evidence": [
+        {"id": "E401", "record": "At 11:00 UTC eng-lt-04 resolved account-check.example to 198.51.100.99. No process or proxy record was supplied."},
+        {"id": "E402", "record": "The network-flow collector for eng-lt-04's segment was offline from 10:55 through 11:20 UTC."}
+      ]
+    },
+    {
+      "case_id": "C5",
+      "title": "Two DNS aliases for one flow",
+      "evidence": [
+        {"id": "E501", "record": "The approved-service register covers archive-gateway.example at 203.0.113.21 from backup host bkp-02 during 12:00 through 13:00 UTC."},
+        {"id": "E502", "record": "At 12:15 UTC bkp-02 resolved archive-gateway.example to 203.0.113.21."},
+        {"id": "E503", "record": "At 12:16 UTC bkp-02 also resolved cdn-archive.example to 203.0.113.21. This second name has no approval entry."},
+        {"id": "E504", "record": "At 12:17 UTC one flow from bkp-02 to 203.0.113.21 carried 2,000,000 outbound bytes. The flow record has no requested hostname."}
+      ]
+    }
+  ]
+}

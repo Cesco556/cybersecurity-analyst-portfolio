@@ -1,0 +1,26 @@
+{
+  "evidence_id": "LAB-CL-08-E01",
+  "case_id": "LAB-CL-08",
+  "as_of": "2026-12-03",
+  "aws": {
+    "account_id": "111122223333",
+    "trail_arn": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit",
+    "buckets": ["atlas-prod-evidence", "atlas-prod-export", "atlas-prod-archive"]
+  },
+  "azure": {
+    "subscription_id": "11111111-2222-3333-4444-555555555555",
+    "storage_account_ids": [
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasevidence",
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports",
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive"
+    ],
+    "diagnostic_resource_ids": [
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasevidence/blobServices/default",
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports/blobServices/default",
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasarchive/blobServices/default"
+    ],
+    "vault_ids": [
+      "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.KeyVault/vaults/kv-atlas-prod"
+    ]
+  }
+}

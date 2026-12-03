@@ -18,6 +18,17 @@ def run(*args):
 
 
 def main():
+    from analyze import investigate, load_evidence
+    events, digest = load_evidence(ROOT / "inputs")
+    for field, wrong in (("host", "other.lab.test"), ("session_ref", "OTHER")):
+        changed = [dict(e, **{field: wrong}) if e["event_type"] == "outbound_flow" else e for e in events]
+        try:
+            investigate(changed, digest)
+        except ValueError as err:
+            if "lacks" not in str(err):
+                raise
+        else:
+            raise AssertionError("Unrelated outbound activity must not establish the incident flow")
     with tempfile.TemporaryDirectory(prefix="incident-verify-") as temporary:
         base = Path(temporary)
         output = base / "output"

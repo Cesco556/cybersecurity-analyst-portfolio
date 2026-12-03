@@ -1,0 +1,13 @@
+{
+  "scenario": "Synthetic change approval for an AWS log archive. No deployment or signed CI identity.",
+  "rollback_sha256": "00fbdb680f9383ea6879a3b3558a0122463dba83d01503563b1f1f2c0e93df5f",
+  "exception": {
+    "ticket": "CAB-104",
+    "rule": "COST_TAG",
+    "resource": "LogArchive",
+    "approver_role": "Cloud Finance Owner",
+    "candidate_sha256": "50e86a1d6f3926dbb147563247ffe4da80a05ab4c42c953568005a4a80938e2f",
+    "effective": "2026-12-01",
+    "expires": "2026-12-15"
+  }
+}

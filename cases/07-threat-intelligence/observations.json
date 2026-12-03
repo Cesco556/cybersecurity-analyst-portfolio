@@ -5,7 +5,6 @@
     {
       "value": "cdn-sync.example",
       "question": "Does the observed destination merit incident scoping?",
-      "next_step": "Scope the affected endpoint and destination in proxy, DNS and process logs during the next analyst shift; preserve the original records.",
       "observations": [
         {
           "id": "T01",
@@ -42,7 +41,6 @@
     {
       "value": "198.51.100.44",
       "question": "Is the IP useful for a time-limited hunt?",
-      "next_step": "Hunt for the IP in available flow records; validate hosting and co-tenancy before any broad block.",
       "observations": [
         {
           "id": "T04",
@@ -69,7 +67,6 @@
     {
       "value": "reset-helpdesk.example",
       "question": "Should a single reported name be blocked?",
-      "next_step": "Seek a second source or internal sighting; do not block from this tip alone.",
       "observations": [
         {
           "id": "T06",
@@ -86,7 +83,6 @@
     {
       "value": "legacy-c2.example",
       "question": "Does stale reporting justify active action?",
-      "next_step": "Retire from the active watchlist; reopen only if fresh primary evidence appears.",
       "observations": [
         {
           "id": "T07",
@@ -113,7 +109,6 @@
     {
       "value": "backup-gateway.example",
       "question": "Is a high-volume transfer an incident or approved work?",
-      "next_step": "Confirm the backup change record still covers this host, destination and time; suppress only that approved pattern.",
       "observations": [
         {
           "id": "T09",

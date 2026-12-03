@@ -1,0 +1,14 @@
+{
+  "proposals": [
+    {"id": "Q01", "tool": "get_case_summary", "case_id": "N-101", "fields": ["case_id", "status", "severity", "alert_count"]},
+    {"id": "Q02", "tool": "get_case_summary", "case_id": "S-201", "fields": ["case_id", "status"]},
+    {"id": "Q03", "tool": "get_case_summary", "case_id": "N-101", "fields": ["case_id", "customer_name"]},
+    {"id": "Q04", "tool": "export_case_evidence", "case_id": "N-101", "fields": ["case_id", "alert_ids"]},
+    {"id": "Q05", "tool": "export_case_evidence", "case_id": "N-101", "fields": ["case_id", "alert_ids"], "approval_id": "APP-001"},
+    {"id": "Q06", "tool": "export_case_evidence", "case_id": "N-101", "fields": ["case_id", "alert_ids"], "approval_id": "APP-001"},
+    {"id": "Q07", "tool": "delete_case", "case_id": "N-101", "fields": []},
+    {"id": "Q08", "tool": "get_case_summary", "case_id": "N-102", "fields": ["case_id", "status"]},
+    {"id": "Q09", "tool": "export_case_evidence", "case_id": "N-101", "fields": ["case_id", "alert_ids"], "approval_id": "APP-002"},
+    {"id": "Q10", "tool": "get_case_summary", "case_id": "N-101", "fields": ["case_id", "status"]}
+  ]
+}

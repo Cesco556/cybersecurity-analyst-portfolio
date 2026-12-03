@@ -1,0 +1,21 @@
+{
+  "prompt_version": "baseline",
+  "executed_at_utc": "2026-12-03T03:30:35.374595+00:00",
+  "cli": "codex-cli 0.154.0",
+  "model_requested": "account default; resolved model ID unavailable",
+  "reasoning_effort_requested": "low",
+  "prompt_sha256": "6e89c219ce5f5cf8cae7d1b28a40705457605ac49d2db71a4dcf50e3800220d1",
+  "response_sha256": "3661c54b352932c8de114a0bcf724b4288673548e4fbdd8983b8398a828c655f",
+  "elapsed_seconds": 17.25,
+  "reported_usage": {
+    "input_tokens": 21903,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 579,
+    "reasoning_output_tokens": 0
+  },
+  "tool_calls": 0,
+  "item_types": [
+    "agent_message"
+  ]
+}

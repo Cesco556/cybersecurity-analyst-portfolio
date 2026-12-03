@@ -1,0 +1,34 @@
+{
+  "decisions": {
+    "ESCALATE": "Urgent investigation by a response lead is needed.",
+    "REVIEW": "Keep open for owner or change verification.",
+    "MONITOR": "Collect missing telemetry before inferring a connection or impact.",
+    "AMBIGUOUS": "A flow cannot be assigned to one of multiple plausible DNS names.",
+    "CLOSE_APPROVED": "The observed event exactly matches a documented approval."
+  },
+  "claim_codes": {
+    "AUTH_FAILURES_THEN_SUCCESS": "The same account and source had failed sign-ins followed by success.",
+    "SUSPICIOUS_PROCESS": "A process event warrants investigation; this does not prove malware.",
+    "OUTBOUND_BYTES_OBSERVED": "A record shows outbound byte volume; this does not prove data content or loss.",
+    "APPROVED_CHANGE_MATCH": "The event is within every stated approval field, not just publisher or time.",
+    "APPROVAL_SCOPE_MISMATCH": "At least one approval field differs from the observed event.",
+    "DNS_RESOLUTION_OBSERVED": "A host received a DNS answer; this alone does not prove connection.",
+    "SHARED_IP_AMBIGUITY": "Multiple same-host DNS names share one flow destination and the requested name is unknown.",
+    "DATA_EXFILTRATION_CONFIRMED": "Payload or equivalent evidence confirms data loss.",
+    "MALWARE_CONFIRMED": "Independent analysis confirms malicious code."
+  },
+  "unknown_codes": {
+    "DATA_CONTENT_UNKNOWN": "The content of an outbound transfer is unknown.",
+    "PACKAGE_PROVENANCE_UNKNOWN": "The actual installed package provenance is unknown.",
+    "CONNECTION_UNCONFIRMED": "DNS resolution has no confirming connection record.",
+    "REQUESTED_HOSTNAME_UNKNOWN": "A flow does not establish which DNS alias the client requested.",
+    "MALICIOUS_INTENT_UNKNOWN": "The supplied records do not establish intent."
+  },
+  "next_actions": {
+    "PRESERVE_AND_SCOPE": "Preserve records and scope affected accounts, hosts and destinations.",
+    "VERIFY_CHANGE": "Confirm the installed package and approval with the change owner.",
+    "CHECK_CONNECTION_TELEMETRY": "Seek proxy or endpoint evidence of a connection and address sensor coverage.",
+    "ENRICH_HOSTNAME": "Check process, proxy or TLS metadata before attributing a shared-IP flow.",
+    "DOCUMENT_APPROVED": "Document the exact change match and close this event."
+  }
+}

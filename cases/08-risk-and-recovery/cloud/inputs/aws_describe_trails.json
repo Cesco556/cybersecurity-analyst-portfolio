@@ -1,0 +1,16 @@
+{
+  "evidence_id": "LAB-CL-08-E02",
+  "source": "aws cloudtrail describe-trails --region eu-west-2",
+  "captured_at": "2026-12-03T08:15:00Z",
+  "account_id": "111122223333",
+  "trailList": [
+    {
+      "Name": "atlas-audit",
+      "TrailARN": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit",
+      "HomeRegion": "eu-west-2",
+      "S3BucketName": "atlas-prod-evidence",
+      "IsMultiRegionTrail": false,
+      "LogFileValidationEnabled": true
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WINDOW = timedelta(minutes=20)
-PRIORITY = {"INVESTIGATE": 0, "MONITOR": 1, "REVIEW": 2, "EXPECTED": 3}
+PRIORITY = {"INVESTIGATE": 0, "AMBIGUOUS": 1, "MONITOR": 2, "REVIEW": 3, "EXPECTED": 4}
 
 
 def read_csv(path: Path, required: set[str]) -> list[dict[str, str]]:
@@ -68,12 +68,43 @@ def analyse(folder: Path = HERE) -> list[dict[str, object]]:
             raise ValueError(f"Unknown source asset for {query['event_id']}")
         grouped.setdefault((query["source_ip"], query["query"].lower()), []).append(query)
 
+    assignments: dict[tuple[str, str], list[dict[str, str]]] = {}
+    ambiguous: dict[tuple[str, str, tuple[str, ...]], dict[str, object]] = {}
+    ambiguous_keys: set[tuple[str, str]] = set()
+    flow_ids: set[str] = set()
+    matched_flow_ids: set[str] = set()
+    for flow in flows:
+        if flow["event_id"] in flow_ids:
+            raise ValueError(f"Duplicate flow ID: {flow['event_id']}")
+        flow_ids.add(flow["event_id"])
+        matches = [
+            key for key, queries in grouped.items()
+            if matching_flows(queries, [flow])
+        ]
+        if matches:
+            matched_flow_ids.add(flow["event_id"])
+        if len(matches) == 1:
+            assignments.setdefault(matches[0], []).append(flow)
+        elif len(matches) > 1:
+            aliases = tuple(sorted(key[1] for key in matches))
+            bucket = ambiguous.setdefault(
+                (flow["source_ip"], flow["destination_ip"], aliases),
+                {"flows": [], "dns_events": set()},
+            )
+            bucket["flows"].append(flow)
+            for key in matches:
+                ambiguous_keys.add(key)
+                bucket["dns_events"].update(
+                    query["event_id"] for query in grouped[key]
+                    if matching_flows([query], [flow])
+                )
+
     results: list[dict[str, object]] = []
-    correlated_ids: set[str] = set()
     for (source_ip, domain), queries in grouped.items():
         asset = assets[source_ip]
-        relevant = matching_flows(queries, flows)
-        correlated_ids.update(flow["event_id"] for flow in relevant)
+        relevant = assignments.get((source_ip, domain), [])
+        if not relevant and (source_ip, domain) in ambiguous_keys:
+            continue  # The shared-IP row below owns these bytes and this decision.
         out = sum(int(flow["bytes_out"]) for flow in relevant)
         inbound = sum(int(flow["bytes_in"]) for flow in relevant)
         ratio = round(out / max(inbound, 1), 1)
@@ -113,8 +144,28 @@ def analyse(folder: Path = HERE) -> list[dict[str, object]]:
                 "action": action,
             }
         )
+    for (source_ip, destination_ip, aliases), bucket in ambiguous.items():
+        asset = assets[source_ip]
+        shared_flows = bucket["flows"]
+        out = sum(int(flow["bytes_out"]) for flow in shared_flows)
+        inbound = sum(int(flow["bytes_in"]) for flow in shared_flows)
+        results.append(
+            {
+                "asset": asset["asset_id"],
+                "context": asset["business_context"],
+                "domain": f"shared {destination_ip}: {', '.join(aliases)}",
+                "decision": "AMBIGUOUS",
+                "rationale": "Same-host DNS aliases share one destination IP; an approved alias cannot identify which name caused the flow",
+                "dns_events": sorted(bucket["dns_events"]),
+                "flow_events": [flow["event_id"] for flow in shared_flows],
+                "bytes_out": out,
+                "bytes_in": inbound,
+                "out_in_ratio": round(out / max(inbound, 1), 1),
+                "action": "Keep the flow unsuppressed; inspect process, proxy and TLS metadata for the requested service.",
+            }
+        )
     for flow in flows:
-        if flow["event_id"] in correlated_ids:
+        if flow["event_id"] in matched_flow_ids:
             continue
         out = int(flow["bytes_out"])
         inbound = int(flow["bytes_in"])
@@ -139,7 +190,7 @@ def analyse(folder: Path = HERE) -> list[dict[str, object]]:
                 "action": "Preserve flow and endpoint records; check direct-IP use and resolver coverage before containment.",
             }
         )
-    return sorted(results, key=lambda item: (PRIORITY[str(item["decision"])], str(item["asset"])))
+    return sorted(results, key=lambda item: (PRIORITY[str(item["decision"])], str(item["asset"]), str(item["domain"])))
 
 
 def render(results: list[dict[str, object]]) -> str:
@@ -165,7 +216,7 @@ def render(results: list[dict[str, object]]) -> str:
             "",
             "## Limits",
             "",
-            "A DNS answer and a matching flow support a connection hypothesis, not process identity, data content, intent or attribution. Flow coverage and the approved-service list may be incomplete. The large backup flow is approved context; F005 is from another host and must not be attributed to ENG-LT-04 or its DNS query.",
+            "A DNS answer and a matching flow support a connection hypothesis, not process identity, data content, intent or attribution. Flow coverage and the approved-service list may be incomplete. F005 is from another host and must not be attributed to ENG-LT-04 or its DNS query. F006 has two same-host DNS aliases on a shared IP; the approved alias cannot suppress an ambiguous flow.",
             "",
         ]
     )

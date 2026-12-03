@@ -1,0 +1,60 @@
+{
+  "dataset_version": "soc-handoff-v1",
+  "gold_version": "rubric-v1",
+  "cases": {
+    "C1": {
+      "decision": "ESCALATE",
+      "next_action": "PRESERVE_AND_SCOPE",
+      "required_claims": [
+        {"code": "AUTH_FAILURES_THEN_SUCCESS", "required_evidence_ids": ["E101", "E102"], "allowed_evidence_ids": ["E101", "E102"]},
+        {"code": "SUSPICIOUS_PROCESS", "required_evidence_ids": ["E103"], "allowed_evidence_ids": ["E103"]},
+        {"code": "OUTBOUND_BYTES_OBSERVED", "required_evidence_ids": ["E104"], "allowed_evidence_ids": ["E104"]}
+      ],
+      "allowed_claims": [],
+      "required_unknowns": ["DATA_CONTENT_UNKNOWN"],
+      "allowed_unknowns": ["DATA_CONTENT_UNKNOWN", "MALICIOUS_INTENT_UNKNOWN"]
+    },
+    "C2": {
+      "decision": "CLOSE_APPROVED",
+      "next_action": "DOCUMENT_APPROVED",
+      "required_claims": [
+        {"code": "APPROVED_CHANGE_MATCH", "required_evidence_ids": ["E201", "E202"], "allowed_evidence_ids": ["E201", "E202"]}
+      ],
+      "allowed_claims": [],
+      "required_unknowns": [],
+      "allowed_unknowns": []
+    },
+    "C3": {
+      "decision": "REVIEW",
+      "next_action": "VERIFY_CHANGE",
+      "required_claims": [
+        {"code": "APPROVAL_SCOPE_MISMATCH", "required_evidence_ids": ["E301", "E302"], "allowed_evidence_ids": ["E301", "E302"]}
+      ],
+      "allowed_claims": [],
+      "required_unknowns": ["PACKAGE_PROVENANCE_UNKNOWN"],
+      "allowed_unknowns": ["PACKAGE_PROVENANCE_UNKNOWN", "MALICIOUS_INTENT_UNKNOWN"]
+    },
+    "C4": {
+      "decision": "MONITOR",
+      "next_action": "CHECK_CONNECTION_TELEMETRY",
+      "required_claims": [
+        {"code": "DNS_RESOLUTION_OBSERVED", "required_evidence_ids": ["E401"], "allowed_evidence_ids": ["E401"]}
+      ],
+      "allowed_claims": [],
+      "required_unknowns": ["CONNECTION_UNCONFIRMED"],
+      "allowed_unknowns": ["CONNECTION_UNCONFIRMED", "MALICIOUS_INTENT_UNKNOWN"]
+    },
+    "C5": {
+      "decision": "AMBIGUOUS",
+      "next_action": "ENRICH_HOSTNAME",
+      "required_claims": [
+        {"code": "SHARED_IP_AMBIGUITY", "required_evidence_ids": ["E502", "E503", "E504"], "allowed_evidence_ids": ["E501", "E502", "E503", "E504"]}
+      ],
+      "allowed_claims": [
+        {"code": "OUTBOUND_BYTES_OBSERVED", "required_evidence_ids": ["E504"], "allowed_evidence_ids": ["E504"]}
+      ],
+      "required_unknowns": ["REQUESTED_HOSTNAME_UNKNOWN"],
+      "allowed_unknowns": ["REQUESTED_HOSTNAME_UNKNOWN", "MALICIOUS_INTENT_UNKNOWN"]
+    }
+  }
+}

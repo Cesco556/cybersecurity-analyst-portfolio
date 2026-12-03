@@ -8,6 +8,7 @@ from pathlib import Path
 
 
 DIGEST = re.compile(r"^sha256:[0-9a-f]{64}$")
+SEVERITIES = {"low", "medium", "high", "critical"}
 
 
 def validate(evidence):
@@ -18,13 +19,32 @@ def validate(evidence):
     for release in evidence["releases"]:
         if not DIGEST.fullmatch(release["artifact_digest"]):
             raise ValueError("Invalid artifact digest format")
+        for section in (release.get("sbom"), release.get("provenance")):
+            if section is not None and not DIGEST.fullmatch(section["subject_digest"]):
+                raise ValueError("Invalid evidence subject digest format")
+        if release.get("sbom"):
+            for component in release["sbom"].get("components", []):
+                if "vulnerability" not in component:
+                    raise ValueError("Missing component vulnerability assessment")
+                vulnerability = component["vulnerability"]
+                if vulnerability is not None and (not isinstance(vulnerability, dict)
+                                                  or not vulnerability.get("id")
+                                                  or vulnerability.get("severity") not in SEVERITIES):
+                    raise ValueError("Unrecognised vulnerability severity")
         for exception in release["exceptions"]:
             date.fromisoformat(exception["expires"])
+            if exception["control"] != "high_vulnerability" or not DIGEST.fullmatch(exception["artifact_digest"]):
+                raise ValueError("Unrecognised exception control or digest")
 
 
-def exception_for(release, component, as_of, policy):
+def exception_for(release, component, vulnerability, as_of, policy):
     for item in release["exceptions"]:
-        if item["control"] != "high_vulnerability" or item["component"] != component:
+        if (item["control"] != "high_vulnerability"
+                or item["component"] != component["name"]
+                or item["component_version"] != component["version"]
+                or item["advisory"] != vulnerability["id"]
+                or item["release_id"] != release["id"]
+                or item["artifact_digest"] != release["artifact_digest"]):
             continue
         if (item["approver_role"] == policy["security_approver_role"]
                 and item["ticket"] and item["reason"]
@@ -67,11 +87,13 @@ def evaluate_release(release, policy, as_of):
             name = component["name"]
             if component["license"] in policy["blocked_licenses"]:
                 blockers.append(f"Blocked license on {name}: {component['license']}")
-            vulnerability = component.get("vulnerability")
-            if vulnerability and vulnerability["severity"] in ("high", "critical"):
-                waiver = exception_for(release, name, as_of, policy)
+            vulnerability = component["vulnerability"]
+            if vulnerability is not None and vulnerability["severity"] in ("high", "critical"):
+                waiver = exception_for(release, component, vulnerability, as_of, policy)
                 if waiver:
                     accepted.append({"component": name, "advisory": vulnerability["id"],
+                                     "component_version": component["version"],
+                                     "release_id": release["id"], "artifact_digest": digest,
                                      "ticket": waiver["ticket"], "expires": waiver["expires"]})
                 else:
                     blockers.append(f"Unwaived {vulnerability['severity']} vulnerability on {name}: {vulnerability['id']}")
@@ -108,9 +130,9 @@ def render(result):
                   f"- Source: `{release['source']['repository']}` at `{release['source']['ref']}` / `{release['source']['commit']}`.",
                   f"- SBOM components listed: {release['components']}.",
                   f"- Blockers: {'; '.join(release['blockers']) or 'none'}.",
-                  f"- Accepted exceptions: {', '.join(e['ticket'] + ' (' + e['component'] + ')' for e in release['accepted_exceptions']) or 'none'}.", ""]
+                  f"- Accepted exceptions: {', '.join(e['ticket'] + ' (' + e['component'] + '@' + e['component_version'] + ', ' + e['advisory'] + ', digest ' + e['artifact_digest'][7:19] + '...)' for e in release['accepted_exceptions']) or 'none'}.", ""]
     lines += ["## Policy boundary and limits", "",
-              "Missing or failed provenance, mismatched artifact digests, unapproved builders or refs, missing SBOMs, and blocked licenses cannot be waived by a dependency exception. A high or critical component vulnerability needs a matching, unexpired Product Security exception with a ticket and reason; then the result is conditional.",
+              "Missing or failed provenance, mismatched artifact digests, unapproved builders or refs, missing SBOMs, and blocked licenses cannot be waived by a dependency exception. A high or critical component vulnerability needs a matching, unexpired Product Security exception bound to the advisory, component version, release ID, and artifact digest, with a ticket and reason; then the result is conditional. Unknown severity labels are rejected.",
               "The `verification.status` field represents a fictional upstream verifier result. This program does not verify signatures, compute hashes, fetch advisories, establish SBOM completeness, or deploy artifacts. A real gate must ingest trusted verifier output and independently bind it to the release digest.", ""]
     return "\n".join(lines)
 

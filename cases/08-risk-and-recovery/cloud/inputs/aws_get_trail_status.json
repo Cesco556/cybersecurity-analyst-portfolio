@@ -1,0 +1,11 @@
+{
+  "evidence_id": "LAB-CL-08-E03",
+  "source": "aws cloudtrail get-trail-status --name atlas-audit --region eu-west-2",
+  "captured_at": "2026-12-03T08:16:00Z",
+  "account_id": "111122223333",
+  "trail_arn": "arn:aws:cloudtrail:eu-west-2:111122223333:trail/atlas-audit",
+  "response": {
+    "IsLogging": true,
+    "LatestDeliveryTime": "2026-12-03T08:12:00Z"
+  }
+}

@@ -68,11 +68,18 @@ def investigate(events, digest):
     if not all(isinstance(e.get("attempts", 1), int) and e.get("attempts", 1) > 0 for e in failures):
         raise ValueError("invalid failure attempt count")
 
+    session = success.get("session_ref")
+    client = success.get("client_host")
+    if not session or not client:
+        raise ValueError("missing session or client host evidence")
+
     def following(event_type, predicate=lambda _e: True):
         return next((
             e for e in events
             if e["event_type"] == event_type and e["actor"] == success["actor"]
             and success["_time"] < e["_time"] <= success["_time"] + timedelta(minutes=10)
+            and e.get("session_ref") == session
+            and e.get("client_host", e["host"]) == client
             and predicate(e)
         ), None)
 
@@ -106,7 +113,7 @@ def investigate(events, digest):
             "classification": "suspected service-account compromise",
             "confidence": "moderate",
             "data_exfiltration": "unconfirmed",
-            "reason": "The account and timing correlate the records, but the network flow has no payload or destination attribution."
+            "reason": "The account, client host, synthetic session reference and timing correlate the records. The flow has no payload or destination attribution."
         },
         "findings": [
             {

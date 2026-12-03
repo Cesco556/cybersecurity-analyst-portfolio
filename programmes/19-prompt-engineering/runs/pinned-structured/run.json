@@ -1,0 +1,21 @@
+{
+  "prompt_version": "structured",
+  "executed_at_utc": "2026-12-03T03:31:46.081433+00:00",
+  "cli": "codex-cli 0.154.0",
+  "model_requested": "gpt-6-astra",
+  "reasoning_effort_requested": "low",
+  "prompt_sha256": "4832e7f9f116136eb9f1b7852c10862ec328b3c9902e6c8d5fac673ad3bff153",
+  "response_sha256": "68877709db96ff6394f5be7489bea01d668c45003a48d0e50a392c5324c0397a",
+  "elapsed_seconds": 14.44,
+  "reported_usage": {
+    "input_tokens": 18328,
+    "cached_input_tokens": 12160,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 525,
+    "reasoning_output_tokens": 0
+  },
+  "tool_calls": 0,
+  "item_types": [
+    "agent_message"
+  ]
+}

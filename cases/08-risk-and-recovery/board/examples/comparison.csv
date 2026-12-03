@@ -1,0 +1,4 @@
+plan_id,spend_gbp,engineering_days,budget_headroom_gbp,engineering_headroom_days,day_30_days,day_60_days,day_90_days,decision_status,issues
+PLAN-A,115000,75,5000,10,18,32,25,eligible_for_independent_approval,
+PLAN-B,109000,82,11000,3,22,35,25,eligible_for_independent_approval,
+PLAN-C,42000,40,78000,45,12,18,10,exception_or_revision_required,R-01: unresolved deferral expires at day 60

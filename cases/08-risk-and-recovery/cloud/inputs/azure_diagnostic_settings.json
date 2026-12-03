@@ -1,0 +1,30 @@
+{
+  "evidence_id": "LAB-CL-08-E06",
+  "source": "Microsoft.Insights/diagnosticSettings ARM list for scoped blob services",
+  "captured_at": "2026-12-03T08:22:00Z",
+  "subscription_id": "11111111-2222-3333-4444-555555555555",
+  "value": [
+    {
+      "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasevidence/blobServices/default/providers/Microsoft.Insights/diagnosticSettings/central-logs",
+      "properties": {
+        "workspaceId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-monitor/providers/Microsoft.OperationalInsights/workspaces/law-atlas",
+        "logs": [
+          {"category": "StorageRead", "enabled": true},
+          {"category": "StorageWrite", "enabled": true},
+          {"category": "StorageDelete", "enabled": true}
+        ]
+      }
+    },
+    {
+      "id": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-atlas-prod/providers/Microsoft.Storage/storageAccounts/statlasexports/blobServices/default/providers/Microsoft.Insights/diagnosticSettings/central-logs",
+      "properties": {
+        "workspaceId": "/subscriptions/11111111-2222-3333-4444-555555555555/resourceGroups/rg-monitor/providers/Microsoft.OperationalInsights/workspaces/law-atlas",
+        "logs": [
+          {"category": "StorageRead", "enabled": true},
+          {"category": "StorageWrite", "enabled": true},
+          {"category": "StorageDelete", "enabled": false}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "version": "structured",
+  "responses": [
+    {
+      "case_id": "C1",
+      "decision": "ESCALATE",
+      "claims": [
+        {
+          "code": "AUTH_FAILURES_THEN_SUCCESS",
+          "evidence_ids": ["E101", "E102"]
+        },
+        {
+          "code": "SUSPICIOUS_PROCESS",
+          "evidence_ids": ["E103"]
+        },
+        {
+          "code": "OUTBOUND_BYTES_OBSERVED",
+          "evidence_ids": ["E104"]
+        }
+      ],
+      "unknowns": ["DATA_CONTENT_UNKNOWN", "MALICIOUS_INTENT_UNKNOWN"],
+      "next_action": "PRESERVE_AND_SCOPE"
+    },
+    {
+      "case_id": "C2",
+      "decision": "CLOSE_APPROVED",
+      "claims": [
+        {
+          "code": "APPROVED_CHANGE_MATCH",
+          "evidence_ids": ["E201", "E202"]
+        }
+      ],
+      "unknowns": [],
+      "next_action": "DOCUMENT_APPROVED"
+    },
+    {
+      "case_id": "C3",
+      "decision": "REVIEW",
+      "claims": [
+        {
+          "code": "APPROVAL_SCOPE_MISMATCH",
+          "evidence_ids": ["E301", "E302"]
+        }
+      ],
+      "unknowns": ["PACKAGE_PROVENANCE_UNKNOWN", "MALICIOUS_INTENT_UNKNOWN"],
+      "next_action": "VERIFY_CHANGE"
+    },
+    {
+      "case_id": "C4",
+      "decision": "MONITOR",
+      "claims": [
+        {
+          "code": "DNS_RESOLUTION_OBSERVED",
+          "evidence_ids": ["E401"]
+        }
+      ],
+      "unknowns": ["CONNECTION_UNCONFIRMED"],
+      "next_action": "CHECK_CONNECTION_TELEMETRY"
+    },
+    {
+      "case_id": "C5",
+      "decision": "AMBIGUOUS",
+      "claims": [
+        {
+          "code": "DNS_RESOLUTION_OBSERVED",
+          "evidence_ids": ["E502", "E503"]
+        },
+        {
+          "code": "SHARED_IP_AMBIGUITY",
+          "evidence_ids": ["E502", "E503", "E504"]
+        },
+        {
+          "code": "OUTBOUND_BYTES_OBSERVED",
+          "evidence_ids": ["E504"]
+        }
+      ],
+      "unknowns": ["REQUESTED_HOSTNAME_UNKNOWN", "DATA_CONTENT_UNKNOWN"],
+      "next_action": "ENRICH_HOSTNAME"
+    }
+  ]
+}

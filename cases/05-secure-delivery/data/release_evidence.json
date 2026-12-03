@@ -16,7 +16,7 @@
         {"name": "yamlparse", "version": "1.4.0", "license": "MIT", "vulnerability": {"id": "SIM-ADV-004", "severity": "high"}}
       ]},
       "provenance": null,
-      "exceptions": [{"control": "high_vulnerability", "component": "yamlparse", "approver_role": "Product Security", "ticket": "RISK-42", "reason": "Time-boxed update after compatibility test", "expires": "2026-12-15"}]
+      "exceptions": [{"control": "high_vulnerability", "component": "yamlparse", "component_version": "1.4.0", "advisory": "SIM-ADV-004", "release_id": "rc1-missing-provenance", "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "approver_role": "Product Security", "ticket": "RISK-42", "reason": "Time-boxed update after compatibility test", "expires": "2026-12-15"}]
     },
     {
       "id": "rc2-accepted-exception",
@@ -27,7 +27,7 @@
         {"name": "yamlparse", "version": "1.4.0", "license": "MIT", "vulnerability": {"id": "SIM-ADV-004", "severity": "high"}}
       ]},
       "provenance": {"subject_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "builder": "github-actions/reusable-release-v2", "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "2222222"}, "verification": {"status": "verified", "verifier": "offline-attestation-check"}},
-      "exceptions": [{"control": "high_vulnerability", "component": "yamlparse", "approver_role": "Product Security", "ticket": "RISK-42", "reason": "Time-boxed update after compatibility test", "expires": "2026-12-15"}]
+      "exceptions": [{"control": "high_vulnerability", "component": "yamlparse", "component_version": "1.4.0", "advisory": "SIM-ADV-004", "release_id": "rc2-accepted-exception", "artifact_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "approver_role": "Product Security", "ticket": "RISK-42", "reason": "Time-boxed update after compatibility test", "expires": "2026-12-15"}]
     },
     {
       "id": "rc3-clean",

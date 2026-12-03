@@ -1,0 +1,42 @@
+[
+  {
+    "arm": "baseline",
+    "claim_attribution_precision": 0.889,
+    "required_claim_recall": 1.0,
+    "claim_f1": 0.941,
+    "decision_fidelity": 1.0,
+    "next_action_fidelity": 1.0,
+    "complete_handoffs": 4,
+    "total_cases": 5
+  },
+  {
+    "arm": "structured",
+    "claim_attribution_precision": 0.889,
+    "required_claim_recall": 1.0,
+    "claim_f1": 0.941,
+    "decision_fidelity": 1.0,
+    "next_action_fidelity": 1.0,
+    "complete_handoffs": 4,
+    "total_cases": 5
+  },
+  {
+    "arm": "pinned-baseline",
+    "claim_attribution_precision": 0.889,
+    "required_claim_recall": 1.0,
+    "claim_f1": 0.941,
+    "decision_fidelity": 1.0,
+    "next_action_fidelity": 1.0,
+    "complete_handoffs": 4,
+    "total_cases": 5
+  },
+  {
+    "arm": "pinned-structured",
+    "claim_attribution_precision": 1.0,
+    "required_claim_recall": 1.0,
+    "claim_f1": 1.0,
+    "decision_fidelity": 1.0,
+    "next_action_fidelity": 1.0,
+    "complete_handoffs": 4,
+    "total_cases": 5
+  }
+]

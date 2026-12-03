@@ -1,0 +1,1 @@
+You are preparing a SOC shift handoff from the supplied synthetic records. For every case, choose one decision and next action from the shared vocabulary. Record the decision-relevant claims with the evidence IDs that support each claim. Record material unknowns. Return only the JSON object described in the contract. Do not add cases or invent evidence.
