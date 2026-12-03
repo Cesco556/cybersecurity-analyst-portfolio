@@ -1,0 +1,14 @@
+message,datetime,timestamp_desc,record_id,source,event_type,actor,host
+login_failed: Three rejected password attempts,2026-05-14T09:00:00+00:00,Observed event time,ID-001,identity,login_failed,backup.svc,idp-01.lab.test
+login_failed: Three rejected password attempts,2026-05-14T09:01:00+00:00,Observed event time,ID-002,identity,login_failed,backup.svc,idp-01.lab.test
+login_failed: Two rejected password attempts,2026-05-14T09:02:00+00:00,Observed event time,ID-003,identity,login_failed,backup.svc,idp-01.lab.test
+login_failed: One rejected password attempt,2026-05-14T09:03:00+00:00,Observed event time,ID-004,identity,login_failed,backup.svc,idp-01.lab.test
+login_success: Successful sign-in with the same account and source IP,2026-05-14T09:04:00+00:00,Observed event time,ID-005,identity,login_success,backup.svc,idp-01.lab.test
+process_start: PowerShell started with an encoded command; payload content is not available,2026-05-14T09:06:00+00:00,Observed event time,ED-014,endpoint,process_start,backup.svc,ws-14.lab.test
+share_read: 320 file reads in the operations share; no baseline is supplied,2026-05-14T09:08:00+00:00,Observed event time,FS-220,file_audit,share_read,backup.svc,fs-01.lab.test
+outbound_flow: Outbound flow to a documentation-range IP; payload and destination ownership are not known,2026-05-14T09:10:00+00:00,Observed event time,FW-881,firewall,outbound_flow,backup.svc,ws-14.lab.test
+alert: Synthetic endpoint alert opened for analyst review,2026-05-14T09:12:00+00:00,Observed event time,ED-019,endpoint,alert,backup.svc,ws-14.lab.test
+host_isolated: Host isolated from the lab network,2026-05-14T09:17:00+00:00,Observed event time,IR-001,response,host_isolated,analyst,ws-14.lab.test
+account_disabled: Service account disabled pending owner review,2026-05-14T09:19:00+00:00,Observed event time,IR-002,response,account_disabled,analyst,idp-01.lab.test
+sessions_revoked: Active sessions revoked in the lab,2026-05-14T09:21:00+00:00,Observed event time,IR-003,response,sessions_revoked,analyst,idp-01.lab.test
+handoff: Evidence and open questions handed to the incident lead,2026-05-14T09:42:00+00:00,Observed event time,IR-004,response,handoff,analyst,soc.lab.test

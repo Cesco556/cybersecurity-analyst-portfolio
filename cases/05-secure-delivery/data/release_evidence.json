@@ -1,0 +1,54 @@
+{
+  "as_of": "2026-12-03",
+  "policy": {
+    "allowed_builders": ["github-actions/reusable-release-v2"],
+    "allowed_refs": ["refs/heads/main"],
+    "blocked_licenses": ["GPL-3.0-only"],
+    "security_approver_role": "Product Security"
+  },
+  "releases": [
+    {
+      "id": "rc1-missing-provenance",
+      "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "1111111"},
+      "sbom": {"subject_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", "components": [
+        {"name": "invoice-api", "version": "2.1.0", "license": "Apache-2.0", "vulnerability": null},
+        {"name": "yamlparse", "version": "1.4.0", "license": "MIT", "vulnerability": {"id": "SIM-ADV-004", "severity": "high"}}
+      ]},
+      "provenance": null,
+      "exceptions": [{"control": "high_vulnerability", "component": "yamlparse", "approver_role": "Product Security", "ticket": "RISK-42", "reason": "Time-boxed update after compatibility test", "expires": "2026-12-15"}]
+    },
+    {
+      "id": "rc2-accepted-exception",
+      "artifact_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "2222222"},
+      "sbom": {"subject_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "components": [
+        {"name": "invoice-api", "version": "2.1.0", "license": "Apache-2.0", "vulnerability": null},
+        {"name": "yamlparse", "version": "1.4.0", "license": "MIT", "vulnerability": {"id": "SIM-ADV-004", "severity": "high"}}
+      ]},
+      "provenance": {"subject_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", "builder": "github-actions/reusable-release-v2", "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "2222222"}, "verification": {"status": "verified", "verifier": "offline-attestation-check"}},
+      "exceptions": [{"control": "high_vulnerability", "component": "yamlparse", "approver_role": "Product Security", "ticket": "RISK-42", "reason": "Time-boxed update after compatibility test", "expires": "2026-12-15"}]
+    },
+    {
+      "id": "rc3-clean",
+      "artifact_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "3333333"},
+      "sbom": {"subject_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "components": [
+        {"name": "invoice-api", "version": "2.1.1", "license": "Apache-2.0", "vulnerability": null},
+        {"name": "yamlparse", "version": "1.4.2", "license": "MIT", "vulnerability": null}
+      ]},
+      "provenance": {"subject_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc", "builder": "github-actions/reusable-release-v2", "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "3333333"}, "verification": {"status": "verified", "verifier": "offline-attestation-check"}},
+      "exceptions": []
+    },
+    {
+      "id": "rc4-digest-mismatch",
+      "artifact_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "4444444"},
+      "sbom": {"subject_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd", "components": [
+        {"name": "invoice-api", "version": "2.1.1", "license": "Apache-2.0", "vulnerability": null}
+      ]},
+      "provenance": {"subject_digest": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee", "builder": "github-actions/reusable-release-v2", "source": {"repository": "example/ledger-service", "ref": "refs/heads/main", "commit": "4444444"}, "verification": {"status": "verified", "verifier": "offline-attestation-check"}},
+      "exceptions": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "case_id": "LAB-BC-08",
+  "origin": "synthetic exercise",
+  "sha256": {
+    "exercise.json": "0a5dd5a40a829efdc7bfbd754db2d6169c54ed5f54324ae5f3c07e4464176555",
+    "milestones.csv": "41c1ba38465d402b8a108fd36d175ccb0199d105d731d4f2d0c9baed3efd730f",
+    "decisions.csv": "1195c4041853363b6cc9efa159991a4bcab94db48be213c038075640b6456780",
+    "risks.csv": "e4917cad44cbc390070ce21855a90cdb0c611919eaeae0c31abdcd3a89714219"
+  }
+}

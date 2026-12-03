@@ -1,0 +1,141 @@
+{
+  "scenario": "Original synthetic intelligence exercise for a fictional retail company",
+  "as_of": "2026-12-03T12:00:00Z",
+  "indicators": [
+    {
+      "value": "cdn-sync.example",
+      "question": "Does the observed destination merit incident scoping?",
+      "next_step": "Scope the affected endpoint and destination in proxy, DNS and process logs during the next analyst shift; preserve the original records.",
+      "observations": [
+        {
+          "id": "T01",
+          "source": "Synthetic DNS resolver export",
+          "independence_group": "resolver",
+          "basis": "direct",
+          "stance": "suspicious",
+          "observed_at": "2026-11-30T09:19:00Z",
+          "expires_at": "2026-12-07T12:00:00Z",
+          "detail": "FIN-WS-17 resolved the name three times in a short window."
+        },
+        {
+          "id": "T02",
+          "source": "Synthetic network-flow export",
+          "independence_group": "network-flow",
+          "basis": "direct",
+          "stance": "suspicious",
+          "observed_at": "2026-11-30T09:10:00Z",
+          "expires_at": "2026-12-07T12:00:00Z",
+          "detail": "The same host sent 5.9 MB to the resolved documentation IP."
+        },
+        {
+          "id": "T03",
+          "source": "Second synthetic resolver event",
+          "independence_group": "resolver",
+          "basis": "direct",
+          "stance": "suspicious",
+          "observed_at": "2026-11-30T09:09:00Z",
+          "expires_at": "2026-12-07T12:00:00Z",
+          "detail": "Repeat observation from the same resolver is not a third independent source."
+        }
+      ]
+    },
+    {
+      "value": "198.51.100.44",
+      "question": "Is the IP useful for a time-limited hunt?",
+      "next_step": "Hunt for the IP in available flow records; validate hosting and co-tenancy before any broad block.",
+      "observations": [
+        {
+          "id": "T04",
+          "source": "Synthetic network-flow export",
+          "independence_group": "network-flow",
+          "basis": "direct",
+          "stance": "suspicious",
+          "observed_at": "2026-11-30T09:10:00Z",
+          "expires_at": "2026-12-04T12:00:00Z",
+          "detail": "A Finance endpoint sent data to this documentation IP."
+        },
+        {
+          "id": "T05",
+          "source": "Simulated community tip",
+          "independence_group": "community-tip",
+          "basis": "reported",
+          "stance": "suspicious",
+          "observed_at": "2026-12-01T10:00:00Z",
+          "expires_at": "2026-12-10T12:00:00Z",
+          "detail": "Unverified claim of similar activity; no source artefact supplied."
+        }
+      ]
+    },
+    {
+      "value": "reset-helpdesk.example",
+      "question": "Should a single reported name be blocked?",
+      "next_step": "Seek a second source or internal sighting; do not block from this tip alone.",
+      "observations": [
+        {
+          "id": "T06",
+          "source": "Simulated community tip",
+          "independence_group": "community-tip",
+          "basis": "reported",
+          "stance": "suspicious",
+          "observed_at": "2026-12-01T11:00:00Z",
+          "expires_at": "2026-12-05T12:00:00Z",
+          "detail": "No internal sighting or underlying artefact supplied."
+        }
+      ]
+    },
+    {
+      "value": "legacy-c2.example",
+      "question": "Does stale reporting justify active action?",
+      "next_step": "Retire from the active watchlist; reopen only if fresh primary evidence appears.",
+      "observations": [
+        {
+          "id": "T07",
+          "source": "Simulated archived report A",
+          "independence_group": "archive-a",
+          "basis": "reported",
+          "stance": "suspicious",
+          "observed_at": "2026-11-20T10:00:00Z",
+          "expires_at": "2026-12-01T12:00:00Z",
+          "detail": "Historical claim with no recent observation."
+        },
+        {
+          "id": "T08",
+          "source": "Simulated archived report B",
+          "independence_group": "archive-b",
+          "basis": "reported",
+          "stance": "suspicious",
+          "observed_at": "2026-11-21T10:00:00Z",
+          "expires_at": "2026-12-02T12:00:00Z",
+          "detail": "Independent but equally stale report."
+        }
+      ]
+    },
+    {
+      "value": "backup-gateway.example",
+      "question": "Is a high-volume transfer an incident or approved work?",
+      "next_step": "Confirm the backup change record still covers this host, destination and time; suppress only that approved pattern.",
+      "observations": [
+        {
+          "id": "T09",
+          "source": "Synthetic network-flow export",
+          "independence_group": "network-flow",
+          "basis": "direct",
+          "stance": "suspicious",
+          "observed_at": "2026-11-30T09:01:00Z",
+          "expires_at": "2026-12-07T12:00:00Z",
+          "detail": "Large outbound transfer would trigger a generic volume alert."
+        },
+        {
+          "id": "T10",
+          "source": "Synthetic approved-service register",
+          "independence_group": "change-control",
+          "basis": "verified-change",
+          "stance": "benign",
+          "observed_at": "2026-11-29T12:00:00Z",
+          "expires_at": "2026-12-05T12:00:00Z",
+          "detail": "Approved backup from a backup server to this destination."
+        }
+      ]
+    }
+  ]
+}

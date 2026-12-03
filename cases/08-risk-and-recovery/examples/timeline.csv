@@ -1,0 +1,8 @@
+at_utc,milestone_id,record_id,source,observation
+2026-06-18T08:50:00Z,last_recoverable_commit,BK-011,backup_catalogue,Latest transaction commit present in the recoverable copy
+2026-06-18T09:00:00Z,service_unavailable,MON-001,health_monitor,Order service stops accepting requests
+2026-06-18T09:08:00Z,incident_declared,IR-001,incident_log,Incident lead opens the exercise response
+2026-06-18T09:16:00Z,write_ingestion_paused,IR-002,incident_log,New writes are paused to prevent divergent order state
+2026-06-18T09:40:00Z,restore_started,BK-012,restore_log,Backup restore begins in the lab
+2026-06-18T10:12:00Z,read_only_ready,MON-002,health_monitor,Read-only service returns but validation is incomplete
+2026-06-18T10:18:00Z,read_only_validated,QA-001,validation_log,Read-only lookup and restored database checks pass

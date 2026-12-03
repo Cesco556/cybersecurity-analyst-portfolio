@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-12-03",
+  "target_accounts": ["prod-finance"],
+  "identities": [
+    {"id": "analyst-01", "account": "prod-finance", "kind": "human", "owner": "Security Operations", "last_used": "2026-12-01", "mfa": true, "status": "active"},
+    {"id": "contractor-legacy", "account": "prod-finance", "kind": "human", "owner": "Vendor Management", "last_used": "2026-06-15", "mfa": false, "status": "active"},
+    {"id": "svc-ledger-export", "account": "prod-finance", "kind": "service", "owner": null, "last_used": "2026-11-30", "mfa": null, "status": "active"},
+    {"id": "dev-ops", "account": "sandbox", "kind": "human", "owner": "Platform Engineering", "last_used": "2026-12-01", "mfa": true, "status": "active"}
+  ],
+  "groups": [
+    {"id": "prod-readonly", "account": "prod-finance"},
+    {"id": "prod-ops", "account": "prod-finance"},
+    {"id": "prod-admin", "account": "prod-finance"},
+    {"id": "prod-export", "account": "prod-finance"},
+    {"id": "sandbox-admin", "account": "sandbox"}
+  ],
+  "resources": [
+    {"id": "prod-finance/cases", "account": "prod-finance", "critical": false},
+    {"id": "prod-finance/secrets", "account": "prod-finance", "critical": true},
+    {"id": "prod-finance/ledger", "account": "prod-finance", "critical": true},
+    {"id": "sandbox/test-secrets", "account": "sandbox", "critical": true}
+  ],
+  "memberships": [
+    {"member": "analyst-01", "group": "prod-readonly"},
+    {"member": "contractor-legacy", "group": "prod-ops"},
+    {"member": "prod-ops", "group": "prod-admin"},
+    {"member": "svc-ledger-export", "group": "prod-export"},
+    {"member": "dev-ops", "group": "sandbox-admin"}
+  ],
+  "grants": [
+    {"group": "prod-readonly", "resource": "prod-finance/cases", "action": "cases:read"},
+    {"group": "prod-admin", "resource": "prod-finance/secrets", "action": "secrets:read"},
+    {"group": "prod-export", "resource": "prod-finance/ledger", "action": "billing:export"},
+    {"group": "sandbox-admin", "resource": "sandbox/test-secrets", "action": "secrets:read"}
+  ],
+  "exceptions": [
+    {"identity": "svc-ledger-export", "resource": "prod-finance/ledger", "action": "billing:export", "approved_by": "Data Governance", "reason": "Quarter-end reconciliation", "expires": "2026-12-31"}
+  ]
+}

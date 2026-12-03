@@ -1,0 +1,4 @@
+risk_id,risk,likelihood,impact,rating,owner_role,treatment,verification,status
+R-01,Recoverable data point exceeds the RPO target,Likely,High,High,Data platform lead,Reduce backup interval and test restore of each new copy,Demonstrate a recoverable point no more than five minutes before outage,Open
+R-02,Unreconciled order writes could be omitted on full reopening,Possible,High,High,Service owner,Reconcile source ledger against restored order records before write reopening,Record counts and sampled order identifiers agree,Open
+R-03,One restore route could fail during a larger outage,Possible,Medium,Medium,Platform lead,Exercise an independent secondary restore path,Timed restore succeeds from the secondary copy,Open

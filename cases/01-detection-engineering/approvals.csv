@@ -1,0 +1,7 @@
+ticket,host,service,publisher,package_digest,start_utc,end_utc
+C101,ops-01,Inventory,Northwind,package-A,2026-02-04T08:00:00Z,2026-02-04T09:00:00Z
+C101,ops-02,Inventory,Northwind,package-A,2026-02-04T08:00:00Z,2026-02-04T09:00:00Z
+C101,ops-03,Inventory,Northwind,package-A,2026-02-04T08:00:00Z,2026-02-04T09:00:00Z
+C101,ops-04,Inventory,Northwind,package-A,2026-02-04T08:00:00Z,2026-02-04T09:00:00Z
+C102,ops-03,PrintRelay,PrintCo,package-P,2026-02-04T08:30:00Z,2026-02-04T08:40:00Z
+C102,ops-04,PrintRelay,PrintCo,package-P,2026-02-04T08:30:00Z,2026-02-04T08:40:00Z

@@ -1,0 +1,13 @@
+event_id,time_utc,host,service,publisher,package_digest
+E01,2026-02-04T08:01:00Z,ops-01,Inventory,Northwind,package-A
+E02,2026-02-04T08:09:00Z,ops-02,Inventory,Northwind,package-A
+E03,2026-02-04T08:16:00Z,ops-03,Inventory,Northwind,package-A
+E04,2026-02-04T08:29:00Z,ops-04,Inventory,Northwind,package-A
+E05,2026-02-04T08:35:00Z,ops-03,PrintRelay,PrintCo,package-P
+E06,2026-02-04T08:37:00Z,ops-04,PrintRelay,PrintCo,package-P
+E07,2026-02-04T08:40:00Z,fin-01,Inventory,Northwind,package-A
+E08,2026-02-04T08:41:00Z,ops-02,Inventory,Northwind,package-X
+E09,2026-02-04T08:44:00Z,fin-02,SyncHelper,Unknown,package-Z
+E10,2026-02-04T09:00:00Z,ops-01,Inventory,Northwind,package-A
+E11,2026-02-04T09:04:00Z,ops-03,Backup,BackupCo,
+E12,2026-02-04T09:12:00Z,dev-01,BuildAgent,DevCo,package-B

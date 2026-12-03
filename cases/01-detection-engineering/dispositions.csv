@@ -1,0 +1,13 @@
+event_id,requires_review,reviewer_note
+E01,0,Approved inventory rollout
+E02,0,Approved inventory rollout
+E03,0,Approved inventory rollout
+E04,0,Approved inventory rollout
+E05,0,Approved printer update
+E06,0,Approved printer update
+E07,1,Finance host outside change
+E08,1,Package differs from approved release
+E09,1,Unrecognised installation
+E10,0,Owner confirmed delayed rollout
+E11,0,Backup job confirmed after endpoint lookup
+E12,0,Development install confirmed by owner

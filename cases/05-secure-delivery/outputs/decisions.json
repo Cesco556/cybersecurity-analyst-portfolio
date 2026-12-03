@@ -1,0 +1,79 @@
+{
+  "as_of": "2026-12-03",
+  "releases": [
+    {
+      "accepted_exceptions": [
+        {
+          "advisory": "SIM-ADV-004",
+          "component": "yamlparse",
+          "expires": "2026-12-15",
+          "ticket": "RISK-42"
+        }
+      ],
+      "artifact_digest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "blockers": [
+        "Build provenance missing"
+      ],
+      "components": 2,
+      "decision": "BLOCK",
+      "next_action": "Do not promote; repair evidence or components and rerun gate",
+      "release": "rc1-missing-provenance",
+      "source": {
+        "commit": "1111111",
+        "ref": "refs/heads/main",
+        "repository": "example/ledger-service"
+      }
+    },
+    {
+      "accepted_exceptions": [
+        {
+          "advisory": "SIM-ADV-004",
+          "component": "yamlparse",
+          "expires": "2026-12-15",
+          "ticket": "RISK-42"
+        }
+      ],
+      "artifact_digest": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "blockers": [],
+      "components": 2,
+      "decision": "CONDITIONAL_PASS",
+      "next_action": "Promote only under the approved exception before expiry",
+      "release": "rc2-accepted-exception",
+      "source": {
+        "commit": "2222222",
+        "ref": "refs/heads/main",
+        "repository": "example/ledger-service"
+      }
+    },
+    {
+      "accepted_exceptions": [],
+      "artifact_digest": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "blockers": [],
+      "components": 2,
+      "decision": "PASS",
+      "next_action": "Eligible for promotion under this offline policy",
+      "release": "rc3-clean",
+      "source": {
+        "commit": "3333333",
+        "ref": "refs/heads/main",
+        "repository": "example/ledger-service"
+      }
+    },
+    {
+      "accepted_exceptions": [],
+      "artifact_digest": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "blockers": [
+        "Provenance subject digest does not match release artifact"
+      ],
+      "components": 1,
+      "decision": "BLOCK",
+      "next_action": "Do not promote; repair evidence or components and rerun gate",
+      "release": "rc4-digest-mismatch",
+      "source": {
+        "commit": "4444444",
+        "ref": "refs/heads/main",
+        "repository": "example/ledger-service"
+      }
+    }
+  ]
+}

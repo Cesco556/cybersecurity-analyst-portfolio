@@ -1,0 +1,115 @@
+{
+  "as_of": "2026-12-03",
+  "entitlements": [
+    {
+      "account": "prod-finance",
+      "action": "cases:read",
+      "critical": false,
+      "exception": null,
+      "identity": "analyst-01",
+      "path": [
+        "analyst-01",
+        "prod-readonly",
+        "prod-finance/cases#cases:read"
+      ],
+      "resource": "prod-finance/cases",
+      "target_account": true
+    },
+    {
+      "account": "prod-finance",
+      "action": "secrets:read",
+      "critical": true,
+      "exception": null,
+      "identity": "contractor-legacy",
+      "path": [
+        "contractor-legacy",
+        "prod-ops",
+        "prod-admin",
+        "prod-finance/secrets#secrets:read"
+      ],
+      "resource": "prod-finance/secrets",
+      "target_account": true
+    },
+    {
+      "account": "sandbox",
+      "action": "secrets:read",
+      "critical": true,
+      "exception": null,
+      "identity": "dev-ops",
+      "path": [
+        "dev-ops",
+        "sandbox-admin",
+        "sandbox/test-secrets#secrets:read"
+      ],
+      "resource": "sandbox/test-secrets",
+      "target_account": false
+    },
+    {
+      "account": "prod-finance",
+      "action": "billing:export",
+      "critical": true,
+      "exception": {
+        "approved_by": "Data Governance",
+        "expires": "2026-12-31",
+        "reason": "Quarter-end reconciliation"
+      },
+      "identity": "svc-ledger-export",
+      "path": [
+        "svc-ledger-export",
+        "prod-export",
+        "prod-finance/ledger#billing:export"
+      ],
+      "resource": "prod-finance/ledger",
+      "target_account": true
+    }
+  ],
+  "findings": [
+    {
+      "action": "secrets:read",
+      "days_idle": 171,
+      "decision": "Suspend access pending vendor review and remove inherited admin grant",
+      "exception": null,
+      "flags": [
+        "dormant_over_90_days",
+        "mfa_missing"
+      ],
+      "id": "ID-01",
+      "identity": "contractor-legacy",
+      "owner": "Vendor Management",
+      "path": [
+        "contractor-legacy",
+        "prod-ops",
+        "prod-admin",
+        "prod-finance/secrets#secrets:read"
+      ],
+      "resource": "prod-finance/secrets",
+      "severity": "critical"
+    },
+    {
+      "action": "billing:export",
+      "days_idle": 3,
+      "decision": "Assign a named owner and reapprove or remove this entitlement",
+      "exception": {
+        "approved_by": "Data Governance",
+        "expires": "2026-12-31",
+        "reason": "Quarter-end reconciliation"
+      },
+      "flags": [
+        "owner_missing"
+      ],
+      "id": "ID-02",
+      "identity": "svc-ledger-export",
+      "owner": null,
+      "path": [
+        "svc-ledger-export",
+        "prod-export",
+        "prod-finance/ledger#billing:export"
+      ],
+      "resource": "prod-finance/ledger",
+      "severity": "high"
+    }
+  ],
+  "target_accounts": [
+    "prod-finance"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "case_id": "LAB-BC-08",
+  "simulation": true,
+  "service": "Atlas order intake (fictional)",
+  "minimum_service": "Read-only order lookup with a validated restored database",
+  "input_integrity": {
+    "sha256": {
+      "exercise.json": "0a5dd5a40a829efdc7bfbd754db2d6169c54ed5f54324ae5f3c07e4464176555",
+      "milestones.csv": "41c1ba38465d402b8a108fd36d175ccb0199d105d731d4f2d0c9baed3efd730f",
+      "decisions.csv": "1195c4041853363b6cc9efa159991a4bcab94db48be213c038075640b6456780",
+      "risks.csv": "e4917cad44cbc390070ce21855a90cdb0c611919eaeae0c31abdcd3a89714219"
+    },
+    "meaning": "Local exercise-file integrity check; not independent provenance."
+  },
+  "measurements": {
+    "rto": {
+      "basis": "Outage to validated minimum read-only service",
+      "start_record": "MON-001",
+      "end_record": "QA-001",
+      "start_at": "2026-06-18T09:00:00Z",
+      "end_at": "2026-06-18T10:18:00Z",
+      "actual_minutes": 78,
+      "target_minutes": 90,
+      "result": "pass"
+    },
+    "rpo": {
+      "basis": "Latest recoverable commit to outage; possible data exposure window",
+      "start_record": "BK-011",
+      "end_record": "MON-001",
+      "start_at": "2026-06-18T08:50:00Z",
+      "end_at": "2026-06-18T09:00:00Z",
+      "actual_minutes": 10,
+      "target_minutes": 5,
+      "result": "fail",
+      "actual_records_lost": "unknown"
+    }
+  },
+  "reopening_gate": "Read-only service is validated; full writes remain closed pending reconciliation and risk-owner acceptance.",
+  "decision_register": [
+    {
+      "decision_id": "D-01",
+      "at_utc": "2026-06-18T09:16:00Z",
+      "owner_role": "Incident lead",
+      "decision": "Pause new order writes",
+      "status": "simulated executed",
+      "reason": "Prevent divergent writes during restoration",
+      "linked_record": "IR-002"
+    },
+    {
+      "decision_id": "D-02",
+      "at_utc": "2026-06-18T10:18:00Z",
+      "owner_role": "Recovery lead",
+      "decision": "Offer read-only lookup as the minimum service",
+      "status": "simulated executed",
+      "reason": "Validation passed and the 90-minute RTO target applies to this mode",
+      "linked_record": "QA-001"
+    },
+    {
+      "decision_id": "D-03",
+      "at_utc": "2026-06-18T10:20:00Z",
+      "owner_role": "Risk owner",
+      "decision": "Approve full write reopening",
+      "status": "pending",
+      "reason": "The 5-minute RPO target was missed and the possible data gap is unresolved",
+      "linked_record": "BK-011"
+    }
+  ],
+  "risk_treatment_register": [
+    {
+      "risk_id": "R-01",
+      "risk": "Recoverable data point exceeds the RPO target",
+      "likelihood": "Likely",
+      "impact": "High",
+      "rating": "High",
+      "owner_role": "Data platform lead",
+      "treatment": "Reduce backup interval and test restore of each new copy",
+      "verification": "Demonstrate a recoverable point no more than five minutes before outage",
+      "status": "Open"
+    },
+    {
+      "risk_id": "R-02",
+      "risk": "Unreconciled order writes could be omitted on full reopening",
+      "likelihood": "Possible",
+      "impact": "High",
+      "rating": "High",
+      "owner_role": "Service owner",
+      "treatment": "Reconcile source ledger against restored order records before write reopening",
+      "verification": "Record counts and sampled order identifiers agree",
+      "status": "Open"
+    },
+    {
+      "risk_id": "R-03",
+      "risk": "One restore route could fail during a larger outage",
+      "likelihood": "Possible",
+      "impact": "Medium",
+      "rating": "Medium",
+      "owner_role": "Platform lead",
+      "treatment": "Exercise an independent secondary restore path",
+      "verification": "Timed restore succeeds from the secondary copy",
+      "status": "Open"
+    }
+  ]
+}

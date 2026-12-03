@@ -1,0 +1,66 @@
+{
+  "case_id": "LAB-IR-02",
+  "simulation": true,
+  "evidence_verification": {
+    "artifact": "inputs/events.jsonl",
+    "sha256": "f335d2dad17a9471751b54802e6704d80807b8fbacea720ff9c9106280f36c51",
+    "record_count": 13,
+    "meaning": "Local file-integrity check against the supplied manifest; not proof of external authenticity."
+  },
+  "assessment": {
+    "classification": "suspected service-account compromise",
+    "confidence": "moderate",
+    "data_exfiltration": "unconfirmed",
+    "reason": "The account and timing correlate the records, but the network flow has no payload or destination attribution."
+  },
+  "findings": [
+    {
+      "finding": "Password-attempt burst followed by a same-source success",
+      "observed": "9 failed attempts in five minutes before sign-in for backup.svc from 203.0.113.45.",
+      "records": [
+        "ID-001",
+        "ID-002",
+        "ID-003",
+        "ID-004",
+        "ID-005"
+      ]
+    },
+    {
+      "finding": "Post-sign-in host and share activity",
+      "observed": "Encoded PowerShell launch and 320 share reads occurred after the sign-in; authorisation and baseline are unknown.",
+      "records": [
+        "ED-014",
+        "FS-220"
+      ]
+    },
+    {
+      "finding": "Outbound flow merits review",
+      "observed": "12000000 outbound bytes were logged to 198.51.100.77; content and data impact are unknown.",
+      "records": [
+        "FW-881"
+      ]
+    }
+  ],
+  "response": {
+    "alert_at": "2026-05-14T09:12:00Z",
+    "host_isolated_at": "2026-05-14T09:17:00Z",
+    "alert_to_isolation_minutes": 5,
+    "account_disabled_at": "2026-05-14T09:19:00Z",
+    "sessions_revoked_at": "2026-05-14T09:21:00Z",
+    "handoff_at": "2026-05-14T09:42:00Z",
+    "records": [
+      "ED-019",
+      "IR-001",
+      "IR-002",
+      "IR-003",
+      "IR-004"
+    ]
+  },
+  "handoff_questions": [
+    "Was the sign-in and script authorised by the service owner?",
+    "What was the decoded command and its process ancestry?",
+    "What do proxy/DNS and destination ownership show about the outbound flow?",
+    "Which files were read, and does a business baseline explain the count?",
+    "What evidence is needed before impact, eradication, and recovery decisions?"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "case_id": "LAB-IR-02",
+  "origin": "synthetic exercise",
+  "artifact": {
+    "path": "events.jsonl",
+    "sha256": "f335d2dad17a9471751b54802e6704d80807b8fbacea720ff9c9106280f36c51",
+    "description": "Invented identity, endpoint, file-audit, firewall, and response records for this portfolio case."
+  }
+}

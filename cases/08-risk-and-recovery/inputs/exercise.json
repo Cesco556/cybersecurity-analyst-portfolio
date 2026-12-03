@@ -1,0 +1,17 @@
+{
+  "case_id": "LAB-BC-08",
+  "origin": "synthetic exercise",
+  "service": "Atlas order intake (fictional)",
+  "minimum_service": "Read-only order lookup with a validated restored database",
+  "scenario": "The primary order database becomes unavailable; a backup copy is restored for read-only service while write reopening awaits reconciliation.",
+  "targets_minutes": {
+    "rto": 90,
+    "rpo": 5
+  },
+  "measurement": {
+    "rto_start": "service_unavailable",
+    "rto_end": "read_only_validated",
+    "rpo_start": "last_recoverable_commit",
+    "rpo_end": "service_unavailable"
+  }
+}

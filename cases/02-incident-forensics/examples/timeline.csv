@@ -1,0 +1,14 @@
+observed_at,record_id,source,event_type,actor,host,detail
+2026-05-14T09:00:00Z,ID-001,identity,login_failed,backup.svc,idp-01.lab.test,Three rejected password attempts
+2026-05-14T09:01:00Z,ID-002,identity,login_failed,backup.svc,idp-01.lab.test,Three rejected password attempts
+2026-05-14T09:02:00Z,ID-003,identity,login_failed,backup.svc,idp-01.lab.test,Two rejected password attempts
+2026-05-14T09:03:00Z,ID-004,identity,login_failed,backup.svc,idp-01.lab.test,One rejected password attempt
+2026-05-14T09:04:00Z,ID-005,identity,login_success,backup.svc,idp-01.lab.test,Successful sign-in with the same account and source IP
+2026-05-14T09:06:00Z,ED-014,endpoint,process_start,backup.svc,ws-14.lab.test,PowerShell started with an encoded command; payload content is not available
+2026-05-14T09:08:00Z,FS-220,file_audit,share_read,backup.svc,fs-01.lab.test,320 file reads in the operations share; no baseline is supplied
+2026-05-14T09:10:00Z,FW-881,firewall,outbound_flow,backup.svc,ws-14.lab.test,Outbound flow to a documentation-range IP; payload and destination ownership are not known
+2026-05-14T09:12:00Z,ED-019,endpoint,alert,backup.svc,ws-14.lab.test,Synthetic endpoint alert opened for analyst review
+2026-05-14T09:17:00Z,IR-001,response,host_isolated,analyst,ws-14.lab.test,Host isolated from the lab network
+2026-05-14T09:19:00Z,IR-002,response,account_disabled,analyst,idp-01.lab.test,Service account disabled pending owner review
+2026-05-14T09:21:00Z,IR-003,response,sessions_revoked,analyst,idp-01.lab.test,Active sessions revoked in the lab
+2026-05-14T09:42:00Z,IR-004,response,handoff,analyst,soc.lab.test,Evidence and open questions handed to the incident lead

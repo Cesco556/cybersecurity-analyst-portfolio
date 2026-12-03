@@ -1,0 +1,4 @@
+decision_id,at_utc,owner_role,decision,status,reason,linked_record
+D-01,2026-06-18T09:16:00Z,Incident lead,Pause new order writes,simulated executed,Prevent divergent writes during restoration,IR-002
+D-02,2026-06-18T10:18:00Z,Recovery lead,Offer read-only lookup as the minimum service,simulated executed,Validation passed and the 90-minute RTO target applies to this mode,QA-001
+D-03,2026-06-18T10:20:00Z,Risk owner,Approve full write reopening,pending,The 5-minute RPO target was missed and the possible data gap is unresolved,BK-011

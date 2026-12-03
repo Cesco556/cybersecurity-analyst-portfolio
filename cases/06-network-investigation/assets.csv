@@ -1,0 +1,5 @@
+asset_id,source_ip,role,business_context
+FIN-WS-17,10.20.10.17,workstation,Finance endpoint
+BKP-01,10.20.20.8,backup,Backup server
+ENG-LT-04,10.20.30.4,workstation,Engineering laptop
+OPS-WS-09,10.20.40.9,workstation,Operations endpoint
